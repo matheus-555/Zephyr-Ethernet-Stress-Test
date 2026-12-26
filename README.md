@@ -11,6 +11,7 @@
 - [Requirements](#requirements)
 - [Configuration](#configuration)
 - [Building and Flashing](#building-and-flashing)
+- [Simulating MQTT Receive Bursts](#simulating-mqtt-receive-bursts)
 - [Expected Output](#expected-output)
 - [How It Stresses the Interface](#how-it-stresses-the-interface)
 - [Troubleshooting](#troubleshooting)
@@ -68,9 +69,10 @@ Refer to the individual board folders for any pin-muxing, PHY configuration, or 
 
 ## Requirements
 
-- **Zephyr RTOS** — v4.4.1
+- **Zephyr RTOS** — v4.5.0
 - **Zephyr SDK**  — 1.0.1
 - **`west`** meta-tool
+- **Python** — 3.8 or newer (for the MQTT burst simulator)
 - A network with:
   - DHCP server (or static IP configuration)
   - Reachable DNS resolver
@@ -110,6 +112,34 @@ west build -p always -b <board_name> .
 west flash
 
 ```
+
+---
+
+## Simulating MQTT Receive Bursts
+
+Use `scripts/mqtt_client.py` on a computer on the same network to publish
+messages rapidly to the topic subscribed to by the Zephyr application. This
+simulates bursts of incoming MQTT traffic at the device. By default, the
+Python client publishes to `stress/test` (the firmware's subscription topic)
+and listens on `stress/data` (the firmware's publish topic).
+
+Install the Python MQTT client dependency:
+
+```bash
+python3 -m pip install paho-mqtt
+```
+
+Start the simulator with a short publish interval to generate a burst. The
+default payload is 2049 bytes and the default QoS is 1:
+
+```bash
+python3 scripts/mqtt_client.py --host broker.emqx.io --interval 0.05
+```
+
+Stop it with `Ctrl+C`. Use the same broker and topic settings as the device;
+for a private broker or different topics, pass options such as
+`--host`, `--port`, `--pub-topic`, `--sub-topic`, and `--qos`. Avoid using the
+public broker for sensitive traffic.
 
 ---
 
@@ -168,6 +198,8 @@ Any deviation — timeouts, `-EINVAL`, `-ENOMEM`, `-EIO`, socket leaks, or a sil
 ├── boards/              # Board-specific overlays and configs
 ├── src/
 │   └── main.c           # The entire application
+├── scripts/
+│   └── mqtt_client.py   # MQTT burst publisher and receive monitor
 ├── CMakeLists.txt
 ├── prj.conf
 └── README.md
