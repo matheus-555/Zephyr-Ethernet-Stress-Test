@@ -24,6 +24,8 @@ import paho.mqtt.client as mqtt
 
 DEFAULT_HOST       = "broker.emqx.io"
 DEFAULT_PORT       = 1883
+DEFAULT_USER_NAME  = ""
+DEFAULT_PASSWORD   = ""
 DEFAULT_PUB_TOPIC  = "stress/test"
 DEFAULT_SUB_TOPIC  = "stress/data"
 DEFAULT_INTERVAL   = 1.0     # seconds between publishes
@@ -120,8 +122,8 @@ def parse_args():
     p.add_argument("--qos",        type=int, default=DEFAULT_QOS, choices=[0, 1, 2])
     p.add_argument("--client-id",  default=None,
                    help="MQTT client id (default: auto-generated)")
-    p.add_argument("--username",   default=None)
-    p.add_argument("--password",   default=None)
+    p.add_argument("--username",   default=DEFAULT_USER_NAME)
+    p.add_argument("--password",   default=DEFAULT_PASSWORD)
     p.add_argument("--once",       action="store_true",
                    help="publish a single message and exit")
     return p.parse_args()

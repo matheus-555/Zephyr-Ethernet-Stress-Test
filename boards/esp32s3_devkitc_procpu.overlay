@@ -1,0 +1,31 @@
+/ {
+    aliases {
+        led0 = &user_led;
+		ethernet0 = &ethernet;
+    };
+
+    leds {
+        compatible = "gpio-leds";
+
+        user_led: user_led {
+            gpios = <&gpio1 13 GPIO_ACTIVE_HIGH>; // GPIO 45
+            label = "Led";
+        };
+    };
+};
+
+&spi2 {
+	clock-frequency = <DT_FREQ_M(10)>;
+    status = "okay";
+    
+    ethernet: w6100@0 {
+		compatible = "wiznet,w6100";
+		label = "w6100";
+		reg = <0x0>;
+		spi-max-frequency = <DT_FREQ_M(10)>;
+		int-gpios = <&gpio0 9 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+		reset-gpios = <&gpio0 14 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+		local-mac-address = [02 00 00 01 02 03];
+		status = "okay";
+	};
+};

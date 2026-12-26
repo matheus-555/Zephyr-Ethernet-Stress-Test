@@ -38,6 +38,8 @@ LOG_MODULE_REGISTER(eth_stress, LOG_LEVEL_INF);
 /* MQTT broker */
 #define MQTT_BROKER_HOST   "broker.emqx.io"   /* Replace with the MQTT broker IP */
 #define MQTT_BROKER_PORT   1883
+#define MQTT_USER_NAME     ""
+#define MQTT_PASSWORD      ""
 #define MQTT_TOPIC_SUB     "stress/test"
 #define MQTT_TOPIC_PUB     "stress/data"
 #define MQTT_PUB_INTERVAL  1000   /* ms between publishes */
@@ -242,7 +244,7 @@ void http_thread(void *p1, void *p2, void *p3)
 K_THREAD_DEFINE(
     http_tid, 4096,
     http_thread, NULL, NULL, NULL,
-    5, 0, 0
+    K_LOWEST_APPLICATION_THREAD_PRIO, 0, 0
 );
 
 /* ========================================================================== */
@@ -438,6 +440,16 @@ static int mqtt_connect_broker(void)
 
     build_client_id(mqtt_client_id, sizeof(mqtt_client_id));
 
+    static struct mqtt_utf8 user_name = {
+        .utf8 = MQTT_USER_NAME,
+        .size = sizeof(MQTT_USER_NAME)-1
+    };
+
+    static struct mqtt_utf8 password = {
+        .utf8 = MQTT_PASSWORD,
+        .size = sizeof(MQTT_PASSWORD)-1
+    };
+
     /* Initialize the MQTT client */
     mqtt_client_init(&mqtt_client);
     mqtt_client.evt_cb         = mqtt_evt_handler;
@@ -449,6 +461,8 @@ static int mqtt_connect_broker(void)
     mqtt_client.tx_buf_size    = sizeof(mqtt_tx_buffer);
     mqtt_client.transport.type = MQTT_TRANSPORT_NON_SECURE;
     mqtt_client.broker         = (struct sockaddr *)&mqtt_broker;
+    mqtt_client.user_name      = &user_name;
+    mqtt_client.password       = &password;
 
     /* Connect */
     ret = mqtt_connect(&mqtt_client);
@@ -581,7 +595,7 @@ static void mqtt_rx_thread(void *p1, void *p2, void *p3)
 K_THREAD_DEFINE(
     mqtt_rx_tid, 4096,
     mqtt_rx_thread, NULL, NULL, NULL,
-    5, 0, 0
+    K_LOWEST_APPLICATION_THREAD_PRIO, 0, 0
 );
 
 static void mqtt_tx_thread(void *p1, void *p2, void *p3)
@@ -640,7 +654,7 @@ static void mqtt_tx_thread(void *p1, void *p2, void *p3)
 K_THREAD_DEFINE(
     mqtt_tx_tid, 4096,
     mqtt_tx_thread, NULL, NULL, NULL,
-    5, 0, 0
+    K_LOWEST_APPLICATION_THREAD_PRIO, 0, 0
 );
 
 /* ========================================================================== */
