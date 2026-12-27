@@ -1,0 +1,22 @@
+/ {
+    chosen {
+        zephyr,console = &usart1;
+		zephyr,shell-uart = &usart1;
+    };
+};
+
+&spi5 {
+	clock-frequency = <DT_FREQ_M(10)>;
+    status = "okay";
+
+	ethernet0: w5500@0 {
+		compatible = "wiznet,w5500";
+		label = "w5500";
+		reg = <0x0>;
+		spi-max-frequency = <DT_FREQ_M(10)>;
+		// int-gpios = <&gpiod 13 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+		// reset-gpios = <&gpiob 4 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+		local-mac-address = [10 00 00 01 02 03];
+		status = "okay";
+	};
+};
