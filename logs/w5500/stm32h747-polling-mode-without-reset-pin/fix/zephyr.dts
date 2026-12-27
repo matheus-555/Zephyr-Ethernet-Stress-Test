@@ -1,0 +1,2806 @@
+/dts-v1/;
+
+/* node '/' defined in zephyr/dts/common/skeleton.dtsi:9 */
+/ {
+	#address-cells = < 0x1 >;                  /* in zephyr/dts/common/skeleton.dtsi:10 */
+	#size-cells = < 0x1 >;                     /* in zephyr/dts/common/skeleton.dtsi:11 */
+	compatible = "arduino,giga-r1";            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:14 */
+	model = "Arduino GIGA R1 WiFi Board (M7)"; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:15 */
+
+	/* node '/chosen' defined in zephyr/dts/common/skeleton.dtsi:13 */
+	chosen {
+		zephyr,crc = &crc;                        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:30 */
+		zephyr,entropy = &rng;                    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:31 */
+		zephyr,flash-controller = &flash;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:32 */
+		zephyr,bt-hci = &bt_hci_uart;             /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:18 */
+		zephyr,sram = &sram0;                     /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:19 */
+		zephyr,flash = &flash0;                   /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:20 */
+		zephyr,canbus = &fdcan2;                  /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:21 */
+		zephyr,code-partition = &slot0_partition; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:22 */
+		zephyr,uart-mcumgr = &board_cdc_acm_uart; /* in zephyr/boards/common/usb/cdc_acm_serial.dtsi:11 */
+		zephyr,bt-mon-uart = &board_cdc_acm_uart; /* in zephyr/boards/common/usb/cdc_acm_serial.dtsi:12 */
+		zephyr,bt-c2h-uart = &board_cdc_acm_uart; /* in zephyr/boards/common/usb/cdc_acm_serial.dtsi:13 */
+		zephyr,console = &usart1;                 /* in Zephyr-Ethernet-Stress-Test/boards/arduino_giga_r1_stm32h747xx_m7.overlay:3 */
+		zephyr,shell-uart = &usart1;              /* in Zephyr-Ethernet-Stress-Test/boards/arduino_giga_r1_stm32h747xx_m7.overlay:4 */
+	};
+
+	/* node '/aliases' defined in zephyr/dts/common/skeleton.dtsi:15 */
+	aliases {
+		sdhc0 = &sdhc;      /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:12 */
+		led0 = &red_led;    /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:26 */
+		led1 = &green_led;  /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:27 */
+		sw0 = &user_button; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:28 */
+	};
+
+	/* node '/soc' defined in zephyr/dts/arm/armv7-m.dtsi:6 */
+	soc {
+		ranges;                       /* in zephyr/dts/arm/armv7-m.dtsi:8 */
+		#address-cells = < 0x1 >;     /* in zephyr/dts/arm/armv7-m.dtsi:9 */
+		#size-cells = < 0x1 >;        /* in zephyr/dts/arm/armv7-m.dtsi:10 */
+		interrupt-parent = < &nvic >; /* in zephyr/dts/arm/armv7-m.dtsi:11 */
+		compatible = "st,stm32h747",
+		             "st,stm32h7",
+		             "simple-bus";    /* in zephyr/dts/arm/st/h7/stm32h747.dtsi:12 */
+
+		/* node '/soc/timer@e000e010' defined in zephyr/dts/arm/armv7-m.dtsi:13 */
+		systick: timer@e000e010 {
+			compatible = "arm,armv7m-systick"; /* in zephyr/dts/arm/armv7-m.dtsi:14 */
+			reg = < 0xe000e010 0x10 >;         /* in zephyr/dts/arm/armv7-m.dtsi:15 */
+		};
+
+		/* node '/soc/interrupt-controller@e000e100' defined in zephyr/dts/arm/armv7-m.dtsi:18 */
+		nvic: interrupt-controller@e000e100 {
+			compatible = "arm,v7m-nvic";         /* in zephyr/dts/arm/armv7-m.dtsi:19 */
+			reg = < 0xe000e100 0xc00 >;          /* in zephyr/dts/arm/armv7-m.dtsi:20 */
+			#address-cells = < 0x1 >;            /* in zephyr/dts/arm/armv7-m.dtsi:21 */
+			interrupt-controller;                /* in zephyr/dts/arm/armv7-m.dtsi:22 */
+			#interrupt-cells = < 0x2 >;          /* in zephyr/dts/arm/armv7-m.dtsi:23 */
+			arm,num-irq-priority-bits = < 0x4 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1462 */
+			phandle = < 0x1 >;                   /* in zephyr/dts/arm/armv7-m.dtsi:11 */
+		};
+
+		/* node '/soc/memory@38800000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:175 */
+		backup_sram: memory@38800000 {
+			compatible = "zephyr,memory-region",
+			             "st,stm32-backup-sram";  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:176 */
+			reg = < 0x38800000 0x1000 >;          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:177 */
+			clocks = < &rcc 0xe0 0x10000000 >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:178 */
+			zephyr,memory-region = "BACKUP_SRAM"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:179 */
+			status = "disabled";                  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:180 */
+		};
+
+		/* node '/soc/timers@40000000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:183 */
+		timers2: timers@40000000 {
+			compatible = "st,stm32-timers"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:184 */
+			reg = < 0x40000000 0x400 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:185 */
+			clocks = < &rcc 0xe8 0x1 >,
+			         < &rcc 0x12 0xff >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:186 */
+			resets = < &rctl 0x1200 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:188 */
+			interrupts = < 0x1c 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:189 */
+			interrupt-names = "global";     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:190 */
+			st,prescaler = < 0x0 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:191 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:192 */
+
+			/* node '/soc/timers@40000000/pwm' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:194 */
+			pwm {
+				compatible = "st,stm32-pwm"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:195 */
+				#pwm-cells = < 0x3 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:196 */
+				status = "disabled";         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:197 */
+			};
+
+			/* node '/soc/timers@40000000/counter' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:200 */
+			counter {
+				compatible = "st,stm32-counter"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:201 */
+				status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:202 */
+			};
+
+			/* node '/soc/timers@40000000/qdec' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:205 */
+			qdec {
+				compatible = "st,stm32-qdec";    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:206 */
+				st,input-filter-level = < 0x0 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:207 */
+				status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:208 */
+			};
+		};
+
+		/* node '/soc/timers@40000400' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:212 */
+		timers3: timers@40000400 {
+			compatible = "st,stm32-timers"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:213 */
+			reg = < 0x40000400 0x400 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:214 */
+			clocks = < &rcc 0xe8 0x2 >,
+			         < &rcc 0x12 0xff >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:215 */
+			resets = < &rctl 0x1201 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:217 */
+			interrupts = < 0x1d 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:218 */
+			interrupt-names = "global";     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:219 */
+			st,prescaler = < 0x0 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:220 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:221 */
+
+			/* node '/soc/timers@40000400/pwm' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:223 */
+			pwm {
+				compatible = "st,stm32-pwm"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:224 */
+				#pwm-cells = < 0x3 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:225 */
+				status = "disabled";         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:226 */
+			};
+
+			/* node '/soc/timers@40000400/counter' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:229 */
+			counter {
+				compatible = "st,stm32-counter"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:230 */
+				status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:231 */
+			};
+
+			/* node '/soc/timers@40000400/qdec' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:234 */
+			qdec {
+				compatible = "st,stm32-qdec";    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:235 */
+				st,input-filter-level = < 0x0 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:236 */
+				status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:237 */
+			};
+		};
+
+		/* node '/soc/timers@40000800' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:241 */
+		timers4: timers@40000800 {
+			compatible = "st,stm32-timers"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:242 */
+			reg = < 0x40000800 0x400 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:243 */
+			clocks = < &rcc 0xe8 0x4 >,
+			         < &rcc 0x12 0xff >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:244 */
+			resets = < &rctl 0x1202 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:246 */
+			interrupts = < 0x1e 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:247 */
+			interrupt-names = "global";     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:248 */
+			st,prescaler = < 0x0 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:249 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:250 */
+
+			/* node '/soc/timers@40000800/pwm' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:252 */
+			pwm {
+				compatible = "st,stm32-pwm"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:253 */
+				#pwm-cells = < 0x3 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:254 */
+				status = "disabled";         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:255 */
+			};
+
+			/* node '/soc/timers@40000800/counter' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:258 */
+			counter {
+				compatible = "st,stm32-counter"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:259 */
+				status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:260 */
+			};
+
+			/* node '/soc/timers@40000800/qdec' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:263 */
+			qdec {
+				compatible = "st,stm32-qdec";    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:264 */
+				st,input-filter-level = < 0x0 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:265 */
+				status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:266 */
+			};
+		};
+
+		/* node '/soc/timers@40000c00' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:270 */
+		timers5: timers@40000c00 {
+			compatible = "st,stm32-timers"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:271 */
+			reg = < 0x40000c00 0x400 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:272 */
+			clocks = < &rcc 0xe8 0x8 >,
+			         < &rcc 0x12 0xff >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:273 */
+			resets = < &rctl 0x1203 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:275 */
+			interrupts = < 0x32 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:276 */
+			interrupt-names = "global";     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:277 */
+			st,prescaler = < 0x0 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:278 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:279 */
+
+			/* node '/soc/timers@40000c00/pwm' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:281 */
+			pwm {
+				compatible = "st,stm32-pwm"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:282 */
+				#pwm-cells = < 0x3 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:283 */
+				status = "disabled";         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:284 */
+			};
+
+			/* node '/soc/timers@40000c00/counter' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:287 */
+			counter {
+				compatible = "st,stm32-counter"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:288 */
+				status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:289 */
+			};
+
+			/* node '/soc/timers@40000c00/qdec' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:292 */
+			qdec {
+				compatible = "st,stm32-qdec";    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:293 */
+				st,input-filter-level = < 0x0 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:294 */
+				status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:295 */
+			};
+		};
+
+		/* node '/soc/timers@40001000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:299 */
+		timers6: timers@40001000 {
+			compatible = "st,stm32-timers"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:300 */
+			reg = < 0x40001000 0x400 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:301 */
+			clocks = < &rcc 0xe8 0x10 >,
+			         < &rcc 0x12 0xff >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:302 */
+			resets = < &rctl 0x1204 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:304 */
+			interrupts = < 0x36 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:305 */
+			interrupt-names = "global";     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:306 */
+			st,prescaler = < 0x0 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:307 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:308 */
+
+			/* node '/soc/timers@40001000/counter' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:310 */
+			counter {
+				compatible = "st,stm32-counter"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:311 */
+				status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:312 */
+			};
+		};
+
+		/* node '/soc/timers@40001400' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:316 */
+		timers7: timers@40001400 {
+			compatible = "st,stm32-timers"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:317 */
+			reg = < 0x40001400 0x400 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:318 */
+			clocks = < &rcc 0xe8 0x20 >,
+			         < &rcc 0x12 0xff >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:319 */
+			resets = < &rctl 0x1205 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:321 */
+			interrupts = < 0x37 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:322 */
+			interrupt-names = "global";     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:323 */
+			st,prescaler = < 0x0 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:324 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:325 */
+
+			/* node '/soc/timers@40001400/counter' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:327 */
+			counter {
+				compatible = "st,stm32-counter"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:328 */
+				status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:329 */
+			};
+		};
+
+		/* node '/soc/timers@40001800' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:333 */
+		timers12: timers@40001800 {
+			compatible = "st,stm32-timers"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:334 */
+			reg = < 0x40001800 0x400 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:335 */
+			clocks = < &rcc 0xe8 0x40 >,
+			         < &rcc 0x12 0xff >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:336 */
+			resets = < &rctl 0x1206 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:338 */
+			interrupts = < 0x2b 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:339 */
+			interrupt-names = "global";     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:340 */
+			st,prescaler = < 0x0 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:341 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:342 */
+
+			/* node '/soc/timers@40001800/pwm' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:344 */
+			pwm {
+				compatible = "st,stm32-pwm"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:345 */
+				#pwm-cells = < 0x3 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:346 */
+				status = "disabled";         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:347 */
+			};
+
+			/* node '/soc/timers@40001800/counter' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:350 */
+			counter {
+				compatible = "st,stm32-counter"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:351 */
+				status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:352 */
+			};
+		};
+
+		/* node '/soc/timers@40001c00' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:356 */
+		timers13: timers@40001c00 {
+			compatible = "st,stm32-timers"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:357 */
+			reg = < 0x40001c00 0x400 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:358 */
+			clocks = < &rcc 0xe8 0x80 >,
+			         < &rcc 0x12 0xff >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:359 */
+			resets = < &rctl 0x1207 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:361 */
+			interrupts = < 0x2c 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:362 */
+			interrupt-names = "global";     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:363 */
+			st,prescaler = < 0x0 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:364 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:365 */
+
+			/* node '/soc/timers@40001c00/pwm' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:367 */
+			pwm {
+				compatible = "st,stm32-pwm"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:368 */
+				#pwm-cells = < 0x3 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:369 */
+				status = "disabled";         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:370 */
+			};
+
+			/* node '/soc/timers@40001c00/counter' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:373 */
+			counter {
+				compatible = "st,stm32-counter"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:374 */
+				status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:375 */
+			};
+		};
+
+		/* node '/soc/timers@40002000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:379 */
+		timers14: timers@40002000 {
+			compatible = "st,stm32-timers"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:380 */
+			reg = < 0x40002000 0x400 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:381 */
+			clocks = < &rcc 0xe8 0x100 >,
+			         < &rcc 0x12 0xff >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:382 */
+			resets = < &rctl 0x1208 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:384 */
+			interrupts = < 0x2d 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:385 */
+			interrupt-names = "global";     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:386 */
+			st,prescaler = < 0x0 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:387 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:388 */
+
+			/* node '/soc/timers@40002000/pwm' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:390 */
+			pwm {
+				compatible = "st,stm32-pwm"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:391 */
+				#pwm-cells = < 0x3 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:392 */
+				status = "disabled";         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:393 */
+			};
+
+			/* node '/soc/timers@40002000/counter' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:396 */
+			counter {
+				compatible = "st,stm32-counter"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:397 */
+				status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:398 */
+			};
+		};
+
+		/* node '/soc/timers@40002400' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:402 */
+		lptim1: timers@40002400 {
+			compatible = "st,stm32-lptim"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:403 */
+			reg = < 0x40002400 0x400 >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:404 */
+			clocks = < &rcc 0xe8 0x200 >;  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:405 */
+			resets = < &rctl 0x1209 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:406 */
+			#address-cells = < 0x1 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:407 */
+			#size-cells = < 0x0 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:408 */
+			interrupts = < 0x5d 0x0 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:409 */
+			interrupt-names = "wakeup";    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:410 */
+			status = "disabled";           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:411 */
+		};
+
+		/* node '/soc/spi@40003800' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:414 */
+		spi2: spi@40003800 {
+			compatible = "st,stm32h7-spi",
+			             "st,stm32-spi-fifo",
+			             "st,stm32-spi";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:415 */
+			reg = < 0x40003800 0x400 >;             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:416 */
+			#address-cells = < 0x1 >;               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:417 */
+			#size-cells = < 0x0 >;                  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:418 */
+			clocks = < &rcc 0xe8 0x4000 >,
+			         < &rcc 0x9 0x4c0050 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:419 */
+			interrupts = < 0x24 0x0 >;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:421 */
+			fifo-size = < 0x10 >;                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:422 */
+			fifo-max-transfer-size = < 0xffff >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:423 */
+			st,spi-data-width = "full-4-to-32-bit"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:424 */
+			status = "disabled";                    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:425 */
+		};
+
+		/* node '/soc/i2s@40003800' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:428 */
+		i2s2: i2s@40003800 {
+			compatible = "st,stm32h7-i2s",
+			             "st,stm32-i2s";          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:429 */
+			reg = < 0x40003800 0x400 >;           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:430 */
+			#address-cells = < 0x1 >;             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:431 */
+			#size-cells = < 0x0 >;                /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:432 */
+			clocks = < &rcc 0xe8 0x4000 >,
+			         < &rcc 0x9 0x4c0050 >;       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:433 */
+			dmas = < &dmamux1 0x0 0x28 0x20440 >,
+			       < &dmamux1 0x1 0x27 0x20480 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:435 */
+			dma-names = "tx",
+			            "rx";                     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:437 */
+			interrupts = < 0x24 0x0 >;            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:438 */
+			status = "disabled";                  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:439 */
+		};
+
+		/* node '/soc/spi@40003c00' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:442 */
+		spi3: spi@40003c00 {
+			compatible = "st,stm32h7-spi",
+			             "st,stm32-spi-fifo",
+			             "st,stm32-spi";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:443 */
+			reg = < 0x40003c00 0x400 >;             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:444 */
+			#address-cells = < 0x1 >;               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:445 */
+			#size-cells = < 0x0 >;                  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:446 */
+			clocks = < &rcc 0xe8 0x8000 >,
+			         < &rcc 0x9 0x4c0050 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:447 */
+			interrupts = < 0x33 0x0 >;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:449 */
+			fifo-size = < 0x10 >;                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:450 */
+			fifo-max-transfer-size = < 0xffff >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:451 */
+			st,spi-data-width = "full-4-to-32-bit"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:452 */
+			status = "disabled";                    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:453 */
+		};
+
+		/* node '/soc/i2s@40003c00' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:456 */
+		i2s3: i2s@40003c00 {
+			compatible = "st,stm32h7-i2s",
+			             "st,stm32-i2s";          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:457 */
+			reg = < 0x40003c00 0x400 >;           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:458 */
+			#address-cells = < 0x1 >;             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:459 */
+			#size-cells = < 0x0 >;                /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:460 */
+			clocks = < &rcc 0xe8 0x8000 >,
+			         < &rcc 0x9 0x4c0050 >;       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:461 */
+			dmas = < &dmamux1 0x0 0x3e 0x20440 >,
+			       < &dmamux1 0x1 0x3d 0x20480 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:463 */
+			dma-names = "tx",
+			            "rx";                     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:465 */
+			interrupts = < 0x33 0x0 >;            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:466 */
+			status = "disabled";                  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:467 */
+		};
+
+		/* node '/soc/serial@40004400' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:470 */
+		usart2: serial@40004400 {
+			compatible = "st,stm32-usart",
+			             "st,stm32-uart";   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:471 */
+			reg = < 0x40004400 0x400 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:472 */
+			clocks = < &rcc 0xe8 0x20000 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:473 */
+			resets = < &rctl 0x1211 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:474 */
+			interrupts = < 0x26 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:475 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:476 */
+		};
+
+		/* node '/soc/serial@40004800' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:479 */
+		usart3: serial@40004800 {
+			compatible = "st,stm32-usart",
+			             "st,stm32-uart";   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:480 */
+			reg = < 0x40004800 0x400 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:481 */
+			clocks = < &rcc 0xe8 0x40000 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:482 */
+			resets = < &rctl 0x1212 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:483 */
+			interrupts = < 0x27 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:484 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:485 */
+		};
+
+		/* node '/soc/serial@40004c00' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:488 */
+		uart4: serial@40004c00 {
+			compatible = "st,stm32-uart";                 /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:489 */
+			reg = < 0x40004c00 0x400 >;                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:490 */
+			clocks = < &rcc 0xe8 0x80000 >;               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:491 */
+			resets = < &rctl 0x1213 >;                    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:492 */
+			interrupts = < 0x34 0x0 >;                    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:493 */
+			pinctrl-0 = < &uart4_tx_ph13 &uart4_rx_pi9 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:102 */
+			pinctrl-names = "default";                    /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:103 */
+			current-speed = < 0x1c200 >;                  /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:104 */
+			status = "disabled";                          /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:105 */
+		};
+
+		/* node '/soc/serial@40005000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:497 */
+		uart5: serial@40005000 {
+			compatible = "st,stm32-uart";    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:498 */
+			reg = < 0x40005000 0x400 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:499 */
+			clocks = < &rcc 0xe8 0x100000 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:500 */
+			resets = < &rctl 0x1214 >;       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:501 */
+			interrupts = < 0x35 0x0 >;       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:502 */
+			status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:503 */
+		};
+
+		/* node '/soc/i2c@40005400' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:506 */
+		i2c1: i2c@40005400 {
+			compatible = "st,stm32-i2c-v2";              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:507 */
+			reg = < 0x40005400 0x400 >;                  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:508 */
+			#address-cells = < 0x1 >;                    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:510 */
+			#size-cells = < 0x0 >;                       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:511 */
+			clocks = < &rcc 0xe8 0x200000 >;             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:512 */
+			interrupts = < 0x1f 0x0 >,
+			             < 0x20 0x0 >;                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:513 */
+			interrupt-names = "event",
+			                  "error";                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:514 */
+			pinctrl-0 = < &i2c1_scl_pb8 &i2c1_sda_pb9 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:152 */
+			pinctrl-names = "default";                   /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:153 */
+			scl-gpios = < &gpiob 0x8 0x0 >;              /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:154 */
+			sda-gpios = < &gpiob 0x9 0x0 >;              /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:155 */
+			clock-frequency = < 0x61a80 >;               /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:156 */
+			status = "disabled";                         /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:157 */
+			phandle = < 0x64 >;                          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1419 */
+		};
+
+		/* node '/soc/i2c@40005800' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:518 */
+		i2c2: i2c@40005800 {
+			compatible = "st,stm32-i2c-v2";               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:519 */
+			reg = < 0x40005800 0x400 >;                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:520 */
+			#address-cells = < 0x1 >;                     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:522 */
+			#size-cells = < 0x0 >;                        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:523 */
+			clocks = < &rcc 0xe8 0x400000 >;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:524 */
+			interrupts = < 0x21 0x0 >,
+			             < 0x22 0x0 >;                    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:525 */
+			interrupt-names = "event",
+			                  "error";                    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:526 */
+			pinctrl-0 = < &i2c2_scl_ph4 &i2c2_sda_pb11 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:161 */
+			pinctrl-names = "default";                    /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:162 */
+			scl-gpios = < &gpioh 0x4 0x0 >;               /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:163 */
+			sda-gpios = < &gpiob 0xb 0x0 >;               /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:164 */
+			clock-frequency = < 0x61a80 >;                /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:165 */
+			status = "disabled";                          /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:166 */
+			phandle = < 0x65 >;                           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1427 */
+		};
+
+		/* node '/soc/i2c@40005c00' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:530 */
+		i2c3: i2c@40005c00 {
+			compatible = "st,stm32-i2c-v2";  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:531 */
+			reg = < 0x40005c00 0x400 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:532 */
+			clock-frequency = < 0x186a0 >;   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:533 */
+			#address-cells = < 0x1 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:534 */
+			#size-cells = < 0x0 >;           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:535 */
+			clocks = < &rcc 0xe8 0x800000 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:536 */
+			interrupts = < 0x48 0x0 >,
+			             < 0x49 0x0 >;       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:537 */
+			interrupt-names = "event",
+			                  "error";       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:538 */
+			status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:539 */
+			phandle = < 0x66 >;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1435 */
+		};
+
+		/* node '/soc/dac@40007400' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:542 */
+		dac1: dac@40007400 {
+			compatible = "st,stm32-dac";                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:543 */
+			reg = < 0x40007400 0x400 >;                    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:544 */
+			clocks = < &rcc 0xe8 0x20000000 >;             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:545 */
+			#io-channel-cells = < 0x1 >;                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:546 */
+			pinctrl-0 = < &dac1_out1_pa4 &dac1_out2_pa5 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:228 */
+			pinctrl-names = "default";                     /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:229 */
+			status = "okay";                               /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:230 */
+		};
+
+		/* node '/soc/serial@40007800' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:550 */
+		uart7: serial@40007800 {
+			compatible = "st,stm32-uart";                                              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:551 */
+			reg = < 0x40007800 0x400 >;                                                /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:552 */
+			clocks = < &rcc 0xe8 0x40000000 >;                                         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:553 */
+			resets = < &rctl 0x121e >;                                                 /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:554 */
+			interrupts = < 0x52 0x0 >;                                                 /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:555 */
+			pinctrl-0 = < &uart7_tx_pf7 &uart7_rx_pa8 &uart7_cts_pf9 &uart7_rts_pf8 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:109 */
+			pinctrl-names = "default";                                                 /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:111 */
+			current-speed = < 0x1c200 >;                                               /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:112 */
+			hw-flow-control;                                                           /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:113 */
+			status = "okay";                                                           /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:114 */
+
+			/* node '/soc/serial@40007800/bt_hci_uart' defined in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:116 */
+			bt_hci_uart: bt_hci_uart {
+				compatible = "zephyr,bt-hci-uart"; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:117 */
+				status = "okay";                   /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:118 */
+
+				/* node '/soc/serial@40007800/bt_hci_uart/murata-1dx' defined in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:120 */
+				murata-1dx {
+					compatible = "infineon,bt-hci-uart";     /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:121 */
+					bt-reg-on-gpios = < &gpioa 0xa 0x0 >;    /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:122 */
+					bt-host-wake-gpios = < &gpiog 0x3 0x0 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:123 */
+					bt-dev-wake-gpios = < &gpioh 0x7 0x0 >;  /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:124 */
+					fw-download-speed = < 0x1c200 >;         /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:125 */
+				};
+			};
+		};
+
+		/* node '/soc/serial@40007c00' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:559 */
+		uart8: serial@40007c00 {
+			compatible = "st,stm32-uart";      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:560 */
+			reg = < 0x40007c00 0x400 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:561 */
+			clocks = < &rcc 0xe8 0x80000000 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:562 */
+			resets = < &rctl 0x121f >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:563 */
+			interrupts = < 0x53 0x0 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:564 */
+			status = "disabled";               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:565 */
+		};
+
+		/* node '/soc/can@4000a000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:568 */
+		fdcan1: can@4000a000 {
+			compatible = "st,stm32h7-fdcan";                       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:569 */
+			reg = < 0x4000a000 0x400 >,
+			      < 0x4000ac00 0x350 >;                            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:570 */
+			reg-names = "m_can",
+			            "message_ram";                             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:571 */
+			clocks = < &rcc 0xec 0x100 >;                          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:572 */
+			interrupts = < 0x13 0x0 >,
+			             < 0x15 0x0 >,
+			             < 0x3f 0x0 >;                             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:573 */
+			interrupt-names = "int0",
+			                  "int1",
+			                  "calib";                             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:574 */
+			bosch,mram-cfg = < 0x0 0x1c 0x8 0x6 0x0 0x0 0x3 0x3 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:575 */
+			status = "disabled";                                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:576 */
+		};
+
+		/* node '/soc/can@4000a400' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:579 */
+		fdcan2: can@4000a400 {
+			compatible = "st,stm32h7-fdcan";                         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:580 */
+			reg = < 0x4000a400 0x400 >,
+			      < 0x4000ac00 0x6a0 >;                              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:581 */
+			reg-names = "m_can",
+			            "message_ram";                               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:582 */
+			interrupts = < 0x14 0x0 >,
+			             < 0x16 0x0 >,
+			             < 0x3f 0x0 >;                               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:584 */
+			interrupt-names = "int0",
+			                  "int1",
+			                  "calib";                               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:585 */
+			bosch,mram-cfg = < 0x350 0x1c 0x8 0x6 0x0 0x0 0x3 0x3 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:586 */
+			pinctrl-0 = < &fdcan2_tx_pb13 &fdcan2_rx_pb5 >;          /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:177 */
+			pinctrl-names = "default";                               /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:178 */
+			clocks = < &rcc 0xec 0x100 >,
+			         < &rcc 0x9 0x13c0050 >;                         /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:179 */
+			status = "okay";                                         /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:181 */
+		};
+
+		/* node '/soc/timers@40010000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:590 */
+		timers1: timers@40010000 {
+			compatible = "st,stm32-timers"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:591 */
+			reg = < 0x40010000 0x400 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:592 */
+			clocks = < &rcc 0xf0 0x1 >,
+			         < &rcc 0x13 0xff >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:593 */
+			resets = < &rctl 0x1300 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:595 */
+			interrupts = < 0x18 0x0 >,
+			             < 0x19 0x0 >,
+			             < 0x1a 0x0 >,
+			             < 0x1b 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:596 */
+			interrupt-names = "brk",
+			                  "up",
+			                  "trgcom",
+			                  "cc";         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:597 */
+			st,prescaler = < 0x0 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:598 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:599 */
+
+			/* node '/soc/timers@40010000/pwm' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:601 */
+			pwm {
+				compatible = "st,stm32-pwm"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:602 */
+				#pwm-cells = < 0x3 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:603 */
+				status = "disabled";         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:604 */
+			};
+
+			/* node '/soc/timers@40010000/counter' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:607 */
+			counter {
+				compatible = "st,stm32-counter"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:608 */
+				status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:609 */
+			};
+
+			/* node '/soc/timers@40010000/qdec' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:612 */
+			qdec {
+				compatible = "st,stm32-qdec";    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:613 */
+				st,input-filter-level = < 0x0 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:614 */
+				status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:615 */
+			};
+		};
+
+		/* node '/soc/timers@40010400' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:619 */
+		timers8: timers@40010400 {
+			compatible = "st,stm32-timers"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:620 */
+			reg = < 0x40010400 0x400 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:621 */
+			clocks = < &rcc 0xf0 0x2 >,
+			         < &rcc 0x13 0xff >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:622 */
+			resets = < &rctl 0x1301 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:624 */
+			interrupts = < 0x2b 0x0 >,
+			             < 0x2c 0x0 >,
+			             < 0x2d 0x0 >,
+			             < 0x2e 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:625 */
+			interrupt-names = "brk",
+			                  "up",
+			                  "trgcom",
+			                  "cc";         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:626 */
+			st,prescaler = < 0x0 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:627 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:628 */
+
+			/* node '/soc/timers@40010400/pwm' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:630 */
+			pwm {
+				compatible = "st,stm32-pwm"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:631 */
+				#pwm-cells = < 0x3 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:632 */
+				status = "disabled";         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:633 */
+			};
+
+			/* node '/soc/timers@40010400/counter' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:636 */
+			counter {
+				compatible = "st,stm32-counter"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:637 */
+				status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:638 */
+			};
+
+			/* node '/soc/timers@40010400/qdec' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:641 */
+			qdec {
+				compatible = "st,stm32-qdec";    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:642 */
+				st,input-filter-level = < 0x0 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:643 */
+				status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:644 */
+			};
+		};
+
+		/* node '/soc/serial@40011000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:648 */
+		usart1: arduino_serial: serial@40011000 {
+			compatible = "st,stm32-usart",
+			             "st,stm32-uart";                  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:649 */
+			reg = < 0x40011000 0x400 >;                    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:650 */
+			clocks = < &rcc 0xf0 0x10 >;                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:651 */
+			resets = < &rctl 0x1304 >;                     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:652 */
+			interrupts = < 0x25 0x0 >;                     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:653 */
+			pinctrl-0 = < &usart1_tx_pa9 &usart1_rx_pb7 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:88 */
+			pinctrl-names = "default";                     /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:89 */
+			current-speed = < 0x1c200 >;                   /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:90 */
+			status = "okay";                               /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:91 */
+		};
+
+		/* node '/soc/serial@40011400' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:657 */
+		usart6: serial@40011400 {
+			compatible = "st,stm32-usart",
+			             "st,stm32-uart";                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:658 */
+			reg = < 0x40011400 0x400 >;                     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:659 */
+			clocks = < &rcc 0xf0 0x20 >;                    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:660 */
+			resets = < &rctl 0x1305 >;                      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:661 */
+			interrupts = < 0x47 0x0 >;                      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:662 */
+			pinctrl-0 = < &usart6_tx_pg14 &usart6_rx_pc7 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:95 */
+			pinctrl-names = "default";                      /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:96 */
+			current-speed = < 0x1c200 >;                    /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:97 */
+			status = "disabled";                            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:98 */
+		};
+
+		/* node '/soc/spi@40013000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:666 */
+		spi1: spi@40013000 {
+			compatible = "st,stm32h7-spi",
+			             "st,stm32-spi-fifo",
+			             "st,stm32-spi";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:667 */
+			reg = < 0x40013000 0x400 >;             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:668 */
+			#address-cells = < 0x1 >;               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:669 */
+			#size-cells = < 0x0 >;                  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:670 */
+			clocks = < &rcc 0xf0 0x1000 >,
+			         < &rcc 0x9 0x4c0050 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:671 */
+			interrupts = < 0x23 0x0 >;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:673 */
+			fifo-size = < 0x10 >;                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:674 */
+			fifo-max-transfer-size = < 0xffff >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:675 */
+			st,spi-data-width = "full-4-to-32-bit"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:676 */
+			status = "disabled";                    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:677 */
+		};
+
+		/* node '/soc/i2s@40013000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:680 */
+		i2s1: i2s@40013000 {
+			compatible = "st,stm32h7-i2s",
+			             "st,stm32-i2s";          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:681 */
+			reg = < 0x40013000 0x400 >;           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:682 */
+			#address-cells = < 0x1 >;             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:683 */
+			#size-cells = < 0x0 >;                /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:684 */
+			clocks = < &rcc 0xf0 0x1000 >,
+			         < &rcc 0x9 0x4c0050 >;       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:685 */
+			dmas = < &dmamux1 0x0 0x26 0x20440 >,
+			       < &dmamux1 0x1 0x25 0x20480 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:687 */
+			dma-names = "tx",
+			            "rx";                     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:689 */
+			interrupts = < 0x23 0x0 >;            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:690 */
+			status = "disabled";                  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:691 */
+		};
+
+		/* node '/soc/spi@40013400' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:694 */
+		spi4: spi@40013400 {
+			compatible = "st,stm32h7-spi",
+			             "st,stm32-spi-fifo",
+			             "st,stm32-spi";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:695 */
+			reg = < 0x40013400 0x400 >;             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:696 */
+			#address-cells = < 0x1 >;               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:697 */
+			#size-cells = < 0x0 >;                  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:698 */
+			clocks = < &rcc 0xf0 0x2000 >;          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:699 */
+			interrupts = < 0x54 0x0 >;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:700 */
+			fifo-size = < 0x8 >;                    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:701 */
+			fifo-max-transfer-size = < 0xffff >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:702 */
+			st,spi-data-width = "full-4-to-16-bit"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:703 */
+			status = "disabled";                    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:704 */
+		};
+
+		/* node '/soc/timers@40014000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:707 */
+		timers15: timers@40014000 {
+			compatible = "st,stm32-timers"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:708 */
+			reg = < 0x40014000 0x400 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:709 */
+			clocks = < &rcc 0xf0 0x10000 >,
+			         < &rcc 0x13 0xff >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:710 */
+			resets = < &rctl 0x1310 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:712 */
+			interrupts = < 0x74 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:713 */
+			interrupt-names = "global";     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:714 */
+			st,prescaler = < 0x0 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:715 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:716 */
+
+			/* node '/soc/timers@40014000/pwm' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:718 */
+			pwm {
+				compatible = "st,stm32-pwm"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:719 */
+				#pwm-cells = < 0x3 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:720 */
+				status = "disabled";         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:721 */
+			};
+
+			/* node '/soc/timers@40014000/counter' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:724 */
+			counter {
+				compatible = "st,stm32-counter"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:725 */
+				status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:726 */
+			};
+		};
+
+		/* node '/soc/timers@40014400' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:730 */
+		timers16: timers@40014400 {
+			compatible = "st,stm32-timers"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:731 */
+			reg = < 0x40014400 0x400 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:732 */
+			clocks = < &rcc 0xf0 0x20000 >,
+			         < &rcc 0x13 0xff >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:733 */
+			resets = < &rctl 0x1311 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:735 */
+			interrupts = < 0x75 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:736 */
+			interrupt-names = "global";     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:737 */
+			st,prescaler = < 0x0 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:738 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:739 */
+
+			/* node '/soc/timers@40014400/pwm' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:741 */
+			pwm {
+				compatible = "st,stm32-pwm"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:742 */
+				#pwm-cells = < 0x3 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:743 */
+				status = "disabled";         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:744 */
+			};
+
+			/* node '/soc/timers@40014400/counter' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:747 */
+			counter {
+				compatible = "st,stm32-counter"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:748 */
+				status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:749 */
+			};
+		};
+
+		/* node '/soc/timers@40014800' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:753 */
+		timers17: timers@40014800 {
+			compatible = "st,stm32-timers"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:754 */
+			reg = < 0x40014800 0x400 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:755 */
+			clocks = < &rcc 0xf0 0x40000 >,
+			         < &rcc 0x13 0xff >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:756 */
+			resets = < &rctl 0x1312 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:758 */
+			interrupts = < 0x76 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:759 */
+			interrupt-names = "global";     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:760 */
+			st,prescaler = < 0x0 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:761 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:762 */
+
+			/* node '/soc/timers@40014800/pwm' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:764 */
+			pwm {
+				compatible = "st,stm32-pwm"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:765 */
+				#pwm-cells = < 0x3 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:766 */
+				status = "disabled";         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:767 */
+			};
+
+			/* node '/soc/timers@40014800/counter' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:770 */
+			counter {
+				compatible = "st,stm32-counter"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:771 */
+				status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:772 */
+			};
+		};
+
+		/* node '/soc/spi@40015000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:776 */
+		spi5: arduino_spi: spi@40015000 {
+			compatible = "st,stm32h7-spi",
+			             "st,stm32-spi-fifo",
+			             "st,stm32-spi";                                                 /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:777 */
+			reg = < 0x40015000 0x400 >;                                                  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:778 */
+			#address-cells = < 0x1 >;                                                    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:779 */
+			#size-cells = < 0x0 >;                                                       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:780 */
+			clocks = < &rcc 0xf0 0x100000 >;                                             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:781 */
+			interrupts = < 0x55 0x0 >;                                                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:782 */
+			fifo-size = < 0x8 >;                                                         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:783 */
+			fifo-max-transfer-size = < 0xffff >;                                         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:784 */
+			st,spi-data-width = "full-4-to-16-bit";                                      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:785 */
+			pinctrl-0 = < &spi5_nss_pk1 &spi5_sck_ph6 &spi5_miso_pj11 &spi5_mosi_pj10 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:170 */
+			pinctrl-names = "default";                                                   /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:172 */
+			clock-frequency = < 0x989680 >;                                              /* in Zephyr-Ethernet-Stress-Test/boards/arduino_giga_r1_stm32h747xx_m7.overlay:9 */
+			status = "okay";                                                             /* in Zephyr-Ethernet-Stress-Test/boards/arduino_giga_r1_stm32h747xx_m7.overlay:10 */
+
+			/* node '/soc/spi@40015000/w5500@0' defined in Zephyr-Ethernet-Stress-Test/boards/arduino_giga_r1_stm32h747xx_m7.overlay:12 */
+			ethernet0: w5500@0 {
+				compatible = "wiznet,w5500";               /* in Zephyr-Ethernet-Stress-Test/boards/arduino_giga_r1_stm32h747xx_m7.overlay:13 */
+				label = "w5500";                           /* in Zephyr-Ethernet-Stress-Test/boards/arduino_giga_r1_stm32h747xx_m7.overlay:14 */
+				reg = < 0x0 >;                             /* in Zephyr-Ethernet-Stress-Test/boards/arduino_giga_r1_stm32h747xx_m7.overlay:15 */
+				spi-max-frequency = < 0x989680 >;          /* in Zephyr-Ethernet-Stress-Test/boards/arduino_giga_r1_stm32h747xx_m7.overlay:16 */
+				local-mac-address = [ 10 00 00 01 02 03 ]; /* in Zephyr-Ethernet-Stress-Test/boards/arduino_giga_r1_stm32h747xx_m7.overlay:19 */
+				status = "okay";                           /* in Zephyr-Ethernet-Stress-Test/boards/arduino_giga_r1_stm32h747xx_m7.overlay:20 */
+			};
+		};
+
+		/* node '/soc/sai1@40015800' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:789 */
+		sai1: sai1@40015800 {
+			compatible = "st,stm32-sai";     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:790 */
+			reg = < 0x40015800 0x400 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:791 */
+			ranges;                          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:792 */
+			#address-cells = < 0x1 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:793 */
+			#size-cells = < 0x1 >;           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:794 */
+			clocks = < &rcc 0xf0 0x400000 >,
+			         < &rcc 0xb 0x400050 >;  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:795 */
+			clock-names = "sai_ck",
+			              "sai_ker_ck";      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:797 */
+			status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:798 */
+
+			/* node '/soc/sai1@40015800/sai1a@40015804' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:800 */
+			sai1_a: sai1a@40015804 {
+				reg = < 0x40015804 0x20 >;            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:801 */
+				dmas = < &dmamux1 0x0 0x57 0x22800 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:802 */
+				#address-cells = < 0x1 >;             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:803 */
+				#size-cells = < 0x0 >;                /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:804 */
+				status = "disabled";                  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:805 */
+			};
+
+			/* node '/soc/sai1@40015800/sai1b@40015824' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:808 */
+			sai1_b: sai1b@40015824 {
+				reg = < 0x40015824 0x20 >;            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:809 */
+				dmas = < &dmamux1 0x1 0x58 0x22800 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:810 */
+				#address-cells = < 0x1 >;             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:811 */
+				#size-cells = < 0x0 >;                /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:812 */
+				status = "disabled";                  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:813 */
+			};
+		};
+
+		/* node '/soc/dfsdm@40017000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:817 */
+		dfsdm: dfsdm@40017000 {
+			compatible = "st,stm32-dfsdm";     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:818 */
+			reg = < 0x40017000 0x400 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:819 */
+			clocks = < &rcc 0xf0 0x10000000 >,
+			         < &rcc 0xb 0x1400050 >;   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:820 */
+			clock-names = "pclk",
+			              "aclk";              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:822 */
+			resets = < &rctl 0x131c >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:823 */
+			#address-cells = < 0x1 >;          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:824 */
+			#size-cells = < 0x0 >;             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:825 */
+			status = "disabled";               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:826 */
+
+			/* node '/soc/dfsdm@40017000/filter@0' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:828 */
+			pdm0: filter@0 {
+				compatible = "st,stm32-dfsdm-dmic";                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:829 */
+				reg = < 0x0 >;                                        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:830 */
+				interrupts = < 0x6e 0x0 >;                            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:831 */
+				filter-order = < 0x5 >;                               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:832 */
+				#address-cells = < 0x1 >;                             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:833 */
+				#size-cells = < 0x0 >;                                /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:834 */
+				status = "disabled";                                  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:835 */
+				pinctrl-0 = < &dfsdm1_ckout_pd3 &dfsdm1_datin0_pc1 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:131 */
+				pinctrl-names = "default";                            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:133 */
+				dmas = < &dmamux1 0x0 0x65 0x20480 >;                 /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:134 */
+				dma-names = "rx";                                     /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:135 */
+
+				/* node '/soc/dfsdm@40017000/filter@0/channel@0' defined in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:137 */
+				dfsdm_channel_0: channel@0 {
+					reg = < 0x0 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:138 */
+				};
+			};
+
+			/* node '/soc/dfsdm@40017000/filter@1' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:838 */
+			pdm1: filter@1 {
+				compatible = "st,stm32-dfsdm-dmic"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:839 */
+				reg = < 0x1 >;                      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:840 */
+				interrupts = < 0x6f 0x0 >;          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:841 */
+				filter-order = < 0x5 >;             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:842 */
+				#address-cells = < 0x1 >;           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:843 */
+				#size-cells = < 0x0 >;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:844 */
+				status = "disabled";                /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:845 */
+			};
+
+			/* node '/soc/dfsdm@40017000/filter@2' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:848 */
+			pdm2: filter@2 {
+				compatible = "st,stm32-dfsdm-dmic"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:849 */
+				reg = < 0x2 >;                      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:850 */
+				interrupts = < 0x70 0x0 >;          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:851 */
+				filter-order = < 0x5 >;             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:852 */
+				#address-cells = < 0x1 >;           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:853 */
+				#size-cells = < 0x0 >;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:854 */
+				status = "disabled";                /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:855 */
+			};
+
+			/* node '/soc/dfsdm@40017000/filter@3' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:858 */
+			pdm3: filter@3 {
+				compatible = "st,stm32-dfsdm-dmic"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:859 */
+				reg = < 0x3 >;                      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:860 */
+				interrupts = < 0x71 0x0 >;          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:861 */
+				filter-order = < 0x5 >;             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:862 */
+				#address-cells = < 0x1 >;           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:863 */
+				#size-cells = < 0x0 >;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:864 */
+				status = "disabled";                /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:865 */
+			};
+		};
+
+		/* node '/soc/dma@40020000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:869 */
+		dma1: dma@40020000 {
+			compatible = "st,stm32-dma-v1"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:870 */
+			reg = < 0x40020000 0x400 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:871 */
+			#dma-cells = < 0x4 >;           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:872 */
+			interrupts = < 0xb 0x0 >,
+			             < 0xc 0x0 >,
+			             < 0xd 0x0 >,
+			             < 0xe 0x0 >,
+			             < 0xf 0x0 >,
+			             < 0x10 0x0 >,
+			             < 0x11 0x0 >,
+			             < 0x2f 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:873 */
+			clocks = < &rcc 0xd8 0x1 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:875 */
+			dma-offset = < 0x0 >;           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:876 */
+			dma-requests = < 0x8 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:877 */
+			st,mem2mem;                     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:878 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:879 */
+			phandle = < 0x23 >;             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:996 */
+		};
+
+		/* node '/soc/dma@40020400' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:882 */
+		dma2: dma@40020400 {
+			compatible = "st,stm32-dma-v1"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:883 */
+			reg = < 0x40020400 0x400 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:884 */
+			#dma-cells = < 0x4 >;           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:885 */
+			interrupts = < 0x38 0x0 >,
+			             < 0x39 0x0 >,
+			             < 0x3a 0x0 >,
+			             < 0x3b 0x0 >,
+			             < 0x3c 0x0 >,
+			             < 0x44 0x0 >,
+			             < 0x45 0x0 >,
+			             < 0x46 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:886 */
+			clocks = < &rcc 0xd8 0x2 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:888 */
+			dma-offset = < 0x8 >;           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:889 */
+			dma-requests = < 0x8 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:890 */
+			st,mem2mem;                     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:891 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:892 */
+		};
+
+		/* node '/soc/dmamux@40020800' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:895 */
+		dmamux1: dmamux@40020800 {
+			compatible = "st,stm32-dmamux"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:896 */
+			reg = < 0x40020800 0x400 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:897 */
+			#dma-cells = < 0x3 >;           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:898 */
+			interrupts = < 0x66 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:899 */
+			clocks = < &rcc 0xd8 0x1 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:901 */
+			dma-channels = < 0x10 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:902 */
+			dma-generators = < 0x8 >;       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:903 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:904 */
+			dma-requests = < 0x6b >;        /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:43 */
+			phandle = < 0x4 >;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:435 */
+		};
+
+		/* node '/soc/adc@40022000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:911 */
+		adc12_common: adc@40022000 {
+			compatible = "st,stm32-adc";                                 /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:912 */
+			reg = < 0x40022000 0x400 >;                                  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:913 */
+			ranges;                                                      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:914 */
+			#address-cells = < 0x1 >;                                    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:915 */
+			#size-cells = < 0x1 >;                                       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:916 */
+			clocks = < &rcc 0xd8 0x20 >;                                 /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:917 */
+			clock-names = "adcx";                                        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:918 */
+			sampling-times = < 0x2 0x3 0x9 0x11 0x21 0x41 0x184 0x32b >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:919 */
+			st,adc-resolutions = < 0x10 0xe 0xc 0xa 0x8 >;               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:920 */
+			st,adc-sequencer = "programmable";                           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:921 */
+			st,adc-oversampler = "extended";                             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:922 */
+			st,adc-internal-regulator = "startup-hw-status";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:923 */
+			st,adc-has-deep-powerdown;                                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:924 */
+			st,adc-has-channel-preselection;                             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:925 */
+			st,adc-has-differential-support;                             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:926 */
+			st,adc-has-injected-support;                                 /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:927 */
+			status = "disabled";                                         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:928 */
+
+			/* node '/soc/adc@40022000/adc@40022000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:930 */
+			adc1: adc@40022000 {
+				reg = < 0x40022000 0x100 >;  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:931 */
+				interrupts = < 0x12 0x0 >;   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:932 */
+				#io-channel-cells = < 0x1 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:933 */
+				status = "disabled";         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:934 */
+			};
+
+			/* node '/soc/adc@40022000/adc@40022100' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:937 */
+			adc2: adc@40022100 {
+				reg = < 0x40022100 0x100 >;  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:938 */
+				interrupts = < 0x12 0x0 >;   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:939 */
+				#io-channel-cells = < 0x1 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:940 */
+				status = "disabled";         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:941 */
+			};
+		};
+
+		/* node '/soc/ethernet@40028000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:945 */
+		mac: ethernet@40028000 {
+			compatible = "st,stm32h7-ethernet",
+			             "st,stm32-ethernet",
+			             "snps,dwmac";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:946 */
+			reg = < 0x40028000 0x8000 >;           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:947 */
+			clock-names = "stm-eth",
+			              "mac-clk-tx",
+			              "mac-clk-rx";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:948 */
+			clocks = < &rcc 0xd8 0x8000 >,
+			         < &rcc 0xd8 0x10000 >,
+			         < &rcc 0xd8 0x20000 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:949 */
+			resets = < &rctl 0x100f >;             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:952 */
+			interrupts = < 0x3d 0x0 >;             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:953 */
+			snps,multicast-filter-bins = < 0x40 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:955 */
+			snps,perfect-filter-entries = < 0x4 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:956 */
+			status = "disabled";                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:957 */
+			memory-regions = < &sram3 >;           /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:47 */
+
+			/* node '/soc/ethernet@40028000/mdio' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:959 */
+			mdio: mdio {
+				compatible = "snps,dwmac-mdio"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:960 */
+				#address-cells = < 0x1 >;       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:961 */
+				#size-cells = < 0x0 >;          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:962 */
+				status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:963 */
+			};
+
+			/* node '/soc/ethernet@40028000/ptp-clock' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:966 */
+			ptp_clock: ptp-clock {
+				compatible = "snps,dwmac-ptp-clock"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:967 */
+			};
+		};
+
+		/* node '/soc/usb@40040000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:971 */
+		usbotg_hs: usb@40040000 {
+			compatible = "st,stm32-otghs";    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:972 */
+			reg = < 0x40040000 0x40000 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:973 */
+			interrupts = < 0x4a 0x0 >,
+			             < 0x4b 0x0 >,
+			             < 0x4c 0x0 >,
+			             < 0x4d 0x0 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:974 */
+			interrupt-names = "ep1_out",
+			                  "ep1_in",
+			                  "wkup",
+			                  "otghs";        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:975 */
+			num-bidir-endpoints = < 0x9 >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:976 */
+			ram-size = < 0x1000 >;            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:977 */
+			maximum-speed = "full-speed";     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:978 */
+			clocks = < &rcc 0xd8 0x2000000 >,
+			         < &rcc 0x5 0x3340054 >;  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:979 */
+			phys = < &otghs_fs_phy >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:981 */
+			status = "disabled";              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:982 */
+
+			/* node '/soc/usb@40040000/usb-phy' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:984 */
+			otghs_fs_phy: usb-phy {
+				compatible = "usb-nop-xceiv"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:985 */
+				#phy-cells = < 0x0 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:986 */
+				phandle = < 0x22 >;           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:981 */
+			};
+		};
+
+		/* node '/soc/dcmi@48020000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:990 */
+		dcmi: dcmi@48020000 {
+			compatible = "st,stm32-dcmi";          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:991 */
+			reg = < 0x48020000 0x400 >;            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:992 */
+			interrupts = < 0x4e 0x0 >;             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:993 */
+			interrupt-names = "dcmi";              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:994 */
+			clocks = < &rcc 0xdc 0x1 >;            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:995 */
+			dmas = < &dma1 0x1 0x4b 0x25480 0x3 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:996 */
+			status = "disabled";                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1000 */
+		};
+
+		/* node '/soc/rng@48021800' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1003 */
+		rng: rng@48021800 {
+			compatible = "st,stm32-rng"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1004 */
+			reg = < 0x48021800 0x400 >;  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1005 */
+			clocks = < &rcc 0xdc 0x40 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1006 */
+			interrupts = < 0x50 0x0 >;   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1007 */
+			status = "okay";             /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:224 */
+		};
+
+		/* node '/soc/sdmmc@48022400' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1011 */
+		sdmmc2: sdmmc@48022400 {
+			compatible = "st,stm32-sdmmc";  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1012 */
+			reg = < 0x48022400 0x400 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1013 */
+			clocks = < &rcc 0xdc 0x200 >,
+			         < &rcc 0x9 0x10004c >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1014 */
+			resets = < &rctl 0x1089 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1016 */
+			interrupts = < 0x7c 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1017 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1018 */
+		};
+
+		/* node '/soc/watchdog@50003000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1021 */
+		wwdg: wwdg1: watchdog@50003000 {
+			compatible = "st,stm32-window-watchdog"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1022 */
+			reg = < 0x50003000 0x1000 >;             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1023 */
+			clocks = < &rcc 0xe4 0x40 >;             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1024 */
+			interrupts = < 0x0 0x0 >;                /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1025 */
+			status = "disabled";                     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1026 */
+		};
+
+		/* node '/soc/dma@52001000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1029 */
+		dma2d: dma@52001000 {
+			compatible = "st,stm32-dma2d"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1030 */
+			reg = < 0x52001000 0x1000 >;   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1031 */
+			interrupts = < 0x5a 0x0 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1032 */
+			status = "disabled";           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1033 */
+		};
+
+		/* node '/soc/flash-controller@52002000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1036 */
+		flash: flash-controller@52002000 {
+			compatible = "st,stm32-flash-controller",
+			             "st,stm32h7-flash-controller"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1037 */
+			reg = < 0x52002000 0x400 >;                 /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1038 */
+			ranges;                                     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1039 */
+			interrupts = < 0x4 0x0 >;                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1040 */
+			#address-cells = < 0x1 >;                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1042 */
+			#size-cells = < 0x1 >;                      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1043 */
+			clocks = < &rcc 0xd4 0x100 >;               /* in zephyr/dts/arm/st/h7/stm32h7_dualcore.dtsi:20 */
+
+			/* node '/soc/flash-controller@52002000/flash@1ff1e000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1049 */
+			flash@1ff1e000 {
+				compatible = "st,stm32-nvm-otp"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1050 */
+				reg = < 0x1ff1e000 0x2000 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1051 */
+
+				/* node '/soc/flash-controller@52002000/flash@1ff1e000/nvmem-layout' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1053 */
+				nvmem-layout {
+					compatible = "fixed-layout"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1054 */
+					#address-cells = < 0x1 >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1055 */
+					#size-cells = < 0x1 >;       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1056 */
+
+					/* node '/soc/flash-controller@52002000/flash@1ff1e000/nvmem-layout/ts-cal1@820' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1058 */
+					ts_cal1_otp: ts-cal1@820 {
+						reg = < 0x820 0x2 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1059 */
+						#nvmem-cell-cells = < 0x0 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1060 */
+						read-only;                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1061 */
+						phandle = < 0x60 >;          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1390 */
+					};
+
+					/* node '/soc/flash-controller@52002000/flash@1ff1e000/nvmem-layout/ts-cal2@840' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1064 */
+					ts_cal2_otp: ts-cal2@840 {
+						reg = < 0x840 0x2 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1065 */
+						#nvmem-cell-cells = < 0x0 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1066 */
+						read-only;                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1067 */
+						phandle = < 0x61 >;          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1390 */
+					};
+
+					/* node '/soc/flash-controller@52002000/flash@1ff1e000/nvmem-layout/vrefint@860' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1070 */
+					vrefint_otp: vrefint@860 {
+						reg = < 0x860 0x2 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1071 */
+						#nvmem-cell-cells = < 0x0 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1072 */
+						read-only;                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1073 */
+						phandle = < 0x63 >;          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1409 */
+					};
+				};
+			};
+
+			/* node '/soc/flash-controller@52002000/flash@8000000' defined in zephyr/dts/arm/st/h7/stm32h745.dtsi:80 */
+			flash0: flash@8000000 {
+				compatible = "st,stm32-nv-flash",
+				             "soc-nv-flash";         /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:81 */
+				#address-cells = < 0x1 >;            /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:82 */
+				#size-cells = < 0x1 >;               /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:83 */
+				write-block-size = < 0x20 >;         /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:84 */
+				erase-block-size = < 0x20000 >;      /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:85 */
+				max-erase-time = < 0xfa0 >;          /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:87 */
+				reg = < 0x8000000 0x100000 >;        /* in zephyr/dts/arm/st/h7/stm32h747Xi_m7.dtsi:19 */
+				ranges = < 0x0 0x8000000 0x100000 >; /* in zephyr/dts/arm/st/h7/stm32h747Xi_m7.dtsi:20 */
+
+				/* node '/soc/flash-controller@52002000/flash@8000000/partitions' defined in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:185 */
+				partitions {
+					ranges;                   /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:186 */
+					#address-cells = < 0x1 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:187 */
+					#size-cells = < 0x1 >;    /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:188 */
+
+					/* node '/soc/flash-controller@52002000/flash@8000000/partitions/partition@0' defined in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:190 */
+					boot_partition: partition@0 {
+						compatible = "zephyr,mapped-partition"; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:191 */
+						reg = < 0x0 0x40000 >;                  /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:192 */
+						label = "bootloader";                   /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:193 */
+						read-only;                              /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:194 */
+					};
+
+					/* node '/soc/flash-controller@52002000/flash@8000000/partitions/partition@40000' defined in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:197 */
+					slot0_partition: partition@40000 {
+						compatible = "zephyr,mapped-partition"; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:198 */
+						reg = < 0x40000 0xc0000 >;              /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:199 */
+						label = "image-0";                      /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:200 */
+					};
+				};
+			};
+		};
+
+		/* node '/soc/memory-controller@52004000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1079 */
+		fmc: memory-controller@52004000 {
+			compatible = "st,stm32h7-fmc";                                                                          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1080 */
+			reg = < 0x52004000 0x400 >;                                                                             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1081 */
+			clocks = < &rcc 0xd4 0x1000 >,
+			         < &rcc 0xd 0x220004c >;                                                                        /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:234 */
+			pinctrl-0 = < &fmc_nbl0_pe0 &fmc_nbl1_pe1 &fmc_sdclk_pg8 &fmc_sdnwe_ph5 &fmc_sdcke0_ph2 &fmc_sdne0_ph3
+			              &fmc_sdnras_pf11 &fmc_sdncas_pg15 &fmc_a0_pf0 &fmc_a1_pf1 &fmc_a2_pf2 &fmc_a3_pf3
+			              &fmc_a4_pf4 &fmc_a5_pf5 &fmc_a6_pf12 &fmc_a7_pf13 &fmc_a8_pf14 &fmc_a9_pf15 &fmc_a10_pg0
+			              &fmc_a11_pg1 &fmc_a12_pg2 &fmc_a14_pg4 &fmc_a15_pg5 &fmc_d0_pd14 &fmc_d1_pd15 &fmc_d2_pd0
+			              &fmc_d3_pd1 &fmc_d4_pe7 &fmc_d5_pe8 &fmc_d6_pe9 &fmc_d7_pe10 &fmc_d8_pe11 &fmc_d9_pe12
+			              &fmc_d10_pe13 &fmc_d11_pe14 &fmc_d12_pe15 &fmc_d13_pd8 &fmc_d14_pd9 &fmc_d15_pd10 >;      /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			pinctrl-names = "default";                                                                              /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:247 */
+			status = "okay";                                                                                        /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:248 */
+
+			/* node '/soc/memory-controller@52004000/sdram' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1085 */
+			sdram: sdram {
+				compatible = "st,stm32-fmc-sdram"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1086 */
+				#address-cells = < 0x1 >;          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1087 */
+				#size-cells = < 0x0 >;             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1088 */
+				power-up-delay = < 0xc8 >;         /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:252 */
+				num-auto-refresh = < 0x8 >;        /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:253 */
+				mode-register = < 0x220 >;         /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:254 */
+				refresh-rate = < 0x604 >;          /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:260 */
+				status = "okay";                   /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:261 */
+
+				/* node '/soc/memory-controller@52004000/sdram/bank@0' defined in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:263 */
+				bank@0 {
+					reg = < 0x0 >;                                                   /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:264 */
+					st,sdram-control = < 0x0 0x4 0x10 0x40 0x100 0x800 0x1000 0x0 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:265 */
+					st,sdram-timing = < 0x2 0x7 0x5 0x6 0x2 0x2 0x3 >;               /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:273 */
+				};
+			};
+		};
+
+		/* node '/soc/spi@52005000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1093 */
+		quadspi: spi@52005000 {
+			compatible = "st,stm32-qspi";                                                                    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1094 */
+			reg = < 0x52005000 0x1000 >,
+			      < 0x90000000 0x10000000 >;                                                                 /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1095 */
+			#address-cells = < 0x1 >;                                                                        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1096 */
+			#size-cells = < 0x0 >;                                                                           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1097 */
+			interrupts = < 0x5c 0x0 >;                                                                       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1098 */
+			clocks = < &rcc 0xd4 0x4000 >;                                                                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1099 */
+			pinctrl-0 = < &quadspi_clk_pf10 &quadspi_bk1_ncs_pg6 &quadspi_bk1_io0_pd11 &quadspi_bk1_io1_pd12
+			              &quadspi_bk1_io2_pe2 &quadspi_bk1_io3_pf6 >;                                       /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:206 */
+			pinctrl-names = "default";                                                                       /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:209 */
+			status = "okay";                                                                                 /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:210 */
+
+			/* node '/soc/spi@52005000/qspi-nor-flash@0' defined in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:212 */
+			qspi_flash: n25q128a1: qspi-nor-flash@0 {
+				compatible = "st,stm32-qspi-nor";   /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:213 */
+				reg = < 0x0 >;                      /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:214 */
+				size = < 0x8000000 >;               /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:215 */
+				qspi-max-frequency = < 0x44aa200 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:216 */
+				cs-high-time = < 0x4 >;             /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:217 */
+				status = "okay";                    /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:218 */
+
+				/* node '/soc/spi@52005000/qspi-nor-flash@0/partitions' defined in zephyr/dts/vendor/arduino/partitions_qspi_h7_r3.dtsi:18 */
+				partitions {
+					compatible = "fixed-partitions"; /* in zephyr/dts/vendor/arduino/partitions_qspi_h7_r3.dtsi:19 */
+					#address-cells = < 0x1 >;        /* in zephyr/dts/vendor/arduino/partitions_qspi_h7_r3.dtsi:20 */
+					#size-cells = < 0x1 >;           /* in zephyr/dts/vendor/arduino/partitions_qspi_h7_r3.dtsi:21 */
+
+					/* node '/soc/spi@52005000/qspi-nor-flash@0/partitions/partition@0' defined in zephyr/dts/vendor/arduino/partitions_qspi_h7_r3.dtsi:24 */
+					mbr_partition: partition@0 {
+						reg = < 0x0 0x1000 >; /* in zephyr/dts/vendor/arduino/partitions_qspi_h7_r3.dtsi:25 */
+						label = "mbr";        /* in zephyr/dts/vendor/arduino/partitions_qspi_h7_r3.dtsi:26 */
+					};
+
+					/* node '/soc/spi@52005000/qspi-nor-flash@0/partitions/partition@1000' defined in zephyr/dts/vendor/arduino/partitions_qspi_h7_r3.dtsi:30 */
+					wlan_partition: partition@1000 {
+						reg = < 0x1000 0xff000 >; /* in zephyr/dts/vendor/arduino/partitions_qspi_h7_r3.dtsi:31 */
+						label = "wlan";           /* in zephyr/dts/vendor/arduino/partitions_qspi_h7_r3.dtsi:32 */
+					};
+
+					/* node '/soc/spi@52005000/qspi-nor-flash@0/partitions/partition@100000' defined in zephyr/dts/vendor/arduino/partitions_qspi_h7_r3.dtsi:36 */
+					ota_partition: partition@100000 {
+						reg = < 0x100000 0x500000 >; /* in zephyr/dts/vendor/arduino/partitions_qspi_h7_r3.dtsi:37 */
+						label = "ota";               /* in zephyr/dts/vendor/arduino/partitions_qspi_h7_r3.dtsi:38 */
+					};
+
+					/* node '/soc/spi@52005000/qspi-nor-flash@0/partitions/partition@600000' defined in zephyr/dts/vendor/arduino/partitions_qspi_h7_r3.dtsi:42 */
+					kvs_partition: partition@600000 {
+						reg = < 0x600000 0x100000 >; /* in zephyr/dts/vendor/arduino/partitions_qspi_h7_r3.dtsi:43 */
+						label = "kvs";               /* in zephyr/dts/vendor/arduino/partitions_qspi_h7_r3.dtsi:44 */
+					};
+
+					/* node '/soc/spi@52005000/qspi-nor-flash@0/partitions/partition@700000' defined in zephyr/dts/vendor/arduino/partitions_qspi_h7_r3.dtsi:48 */
+					storage_partition: partition@700000 {
+						reg = < 0x700000 0x700000 >; /* in zephyr/dts/vendor/arduino/partitions_qspi_h7_r3.dtsi:49 */
+						label = "storage";           /* in zephyr/dts/vendor/arduino/partitions_qspi_h7_r3.dtsi:50 */
+					};
+
+					/* node '/soc/spi@52005000/qspi-nor-flash@0/partitions/partition@f80000' defined in zephyr/dts/vendor/arduino/partitions_qspi_h7_r3.dtsi:54 */
+					airoc_firmware: partition@f80000 {
+						reg = < 0xf80000 0x80000 >; /* in zephyr/dts/vendor/arduino/partitions_qspi_h7_r3.dtsi:55 */
+						label = "4343WA1.bin";      /* in zephyr/dts/vendor/arduino/partitions_qspi_h7_r3.dtsi:56 */
+					};
+				};
+			};
+		};
+
+		/* node '/soc/sdmmc@52007000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1103 */
+		sdmmc1: sdhc: sdmmc@52007000 {
+			reg = < 0x52007000 0x400 >;                                                                                    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1105 */
+			clocks = < &rcc 0xd4 0x10000 >,
+			         < &rcc 0x9 0x10004c >;                                                                                /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1106 */
+			resets = < &rctl 0xf90 >;                                                                                      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1108 */
+			compatible = "st,stm32-sdmmc";                                                                                 /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:59 */
+			interrupts = < 0x31 0x0 >;                                                                                     /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:60 */
+			pinctrl-0 = < &sdmmc1_d0_pc8 &sdmmc1_d1_pc9 &sdmmc1_d2_pc10 &sdmmc1_d3_pc11 &sdmmc1_ck_pc12 &sdmmc1_cmd_pd2 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:61 */
+			pinctrl-names = "default";                                                                                     /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:64 */
+			pwr-gpios = < &gpiob 0xa 0x0 >;                                                                                /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:65 */
+			power-delay-ms = < 0x32 >;                                                                                     /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:66 */
+			min-bus-freq = < 0x61a80 >;                                                                                    /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:67 */
+			max-bus-freq = < 0xc65d400 >;                                                                                  /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:68 */
+			hw-flow-control;                                                                                               /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:69 */
+			bus-width = < 0x4 >;                                                                                           /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:70 */
+			status = "okay";                                                                                               /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:71 */
+
+			/* node '/soc/sdmmc@52007000/airoc-wifi' defined in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:73 */
+			wifi: airoc-wifi {
+				compatible = "infineon,airoc-wifi";        /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:74 */
+				wifi-reg-on-gpios = < &gpiob 0xa 0x0 >;    /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:75 */
+				wifi-host-wake-gpios = < &gpioi 0x8 0x0 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:76 */
+				status = "okay";                           /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:77 */
+			};
+		};
+
+		/* node '/soc/interrupt-controller@58000000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1113 */
+		exti: interrupt-controller@58000000 {
+			compatible = "st,stm32-exti";  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1114 */
+			reg = < 0x58000000 0x400 >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1115 */
+			interrupt-controller;          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1116 */
+			#interrupt-cells = < 0x1 >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1117 */
+			#address-cells = < 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1118 */
+			clocks = < &rcc 0xf4 0x2 >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1119 */
+			num-lines = < 0x60 >;          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1120 */
+			interrupts = < 0x6 0x0 >,
+			             < 0x7 0x0 >,
+			             < 0x8 0x0 >,
+			             < 0x9 0x0 >,
+			             < 0xa 0x0 >,
+			             < 0x17 0x0 >,
+			             < 0x28 0x0 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1121 */
+			interrupt-names = "line0",
+			                  "line1",
+			                  "line2",
+			                  "line3",
+			                  "line4",
+			                  "line5-9",
+			                  "line10-15"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1123 */
+			line-ranges = < 0x0 0x1 >,
+			              < 0x1 0x1 >,
+			              < 0x2 0x1 >,
+			              < 0x3 0x1 >,
+			              < 0x4 0x1 >,
+			              < 0x5 0x5 >,
+			              < 0xa 0x6 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1125 */
+		};
+
+		/* node '/soc/serial@58000c00' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1129 */
+		lpuart1: serial@58000c00 {
+			compatible = "st,stm32-lpuart",
+			             "st,stm32-uart";   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1130 */
+			reg = < 0x58000c00 0x400 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1131 */
+			clocks = < &rcc 0xf4 0x8 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1132 */
+			resets = < &rctl 0x1383 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1133 */
+			interrupts = < 0x8e 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1134 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1135 */
+		};
+
+		/* node '/soc/spi@58001400' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1138 */
+		spi6: spi@58001400 {
+			compatible = "st,stm32h7-spi",
+			             "st,stm32-spi-fifo",
+			             "st,stm32-spi";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1139 */
+			reg = < 0x58001400 0x400 >;             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1140 */
+			#address-cells = < 0x1 >;               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1141 */
+			#size-cells = < 0x0 >;                  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1142 */
+			clocks = < &rcc 0xf4 0x20 >;            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1143 */
+			interrupts = < 0x56 0x0 >;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1144 */
+			fifo-size = < 0x8 >;                    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1145 */
+			fifo-max-transfer-size = < 0xffff >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1146 */
+			st,spi-data-width = "full-4-to-16-bit"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1147 */
+			status = "disabled";                    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1148 */
+		};
+
+		/* node '/soc/i2c@58001c00' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1151 */
+		i2c4: arduino_i2c: i2c@58001c00 {
+			compatible = "st,stm32-i2c-v2";               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1152 */
+			reg = < 0x58001c00 0x400 >;                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1153 */
+			#address-cells = < 0x1 >;                     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1155 */
+			#size-cells = < 0x0 >;                        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1156 */
+			clocks = < &rcc 0xf4 0x80 >;                  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1157 */
+			interrupts = < 0x5f 0x0 >,
+			             < 0x60 0x0 >;                    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1158 */
+			interrupt-names = "event",
+			                  "error";                    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1159 */
+			pinctrl-0 = < &i2c4_scl_pb6 &i2c4_sda_ph12 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:143 */
+			pinctrl-names = "default";                    /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:144 */
+			scl-gpios = < &gpiob 0x6 0x0 >;               /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:145 */
+			sda-gpios = < &gpioh 0xc 0x0 >;               /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:146 */
+			clock-frequency = < 0x186a0 >;                /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:147 */
+			status = "okay";                              /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:148 */
+			phandle = < 0x67 >;                           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1443 */
+		};
+
+		/* node '/soc/comparator@5800380c' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1163 */
+		comp1_ch1: comparator@5800380c {
+			compatible = "st,stm32h7-comp",
+			             "st,stm32-comp";   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1164 */
+			reg = < 0x5800380c 0x200 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1165 */
+			interrupts = < 0x89 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1166 */
+			clocks = < &rcc 0xf4 0x4000 >;  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1167 */
+			st,exti-line = < 0x14 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1168 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1169 */
+		};
+
+		/* node '/soc/comparator@58003810' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1172 */
+		comp1_ch2: comparator@58003810 {
+			compatible = "st,stm32h7-comp",
+			             "st,stm32-comp";   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1173 */
+			reg = < 0x58003810 0x200 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1174 */
+			interrupts = < 0x89 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1175 */
+			clocks = < &rcc 0xf4 0x4000 >;  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1176 */
+			st,exti-line = < 0x14 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1177 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1178 */
+		};
+
+		/* node '/soc/vrefbuf@58003c00' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1181 */
+		vrefbuf: vrefbuf@58003c00 {
+			compatible = "st,stm32-vrefbuf"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1182 */
+			reg = < 0x58003c00 0x400 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1183 */
+			clocks = < &rcc 0xf4 0x8000 >;   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1184 */
+			resets = < &rctl 0x138f >;       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1185 */
+			ref-voltages = < 0x2625a0 >,
+			               < 0x1f4000 >,
+			               < 0x1b7740 >,
+			               < 0x16e360 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1186 */
+			status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1187 */
+		};
+
+		/* node '/soc/rtc@58004000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1190 */
+		rtc: rtc@58004000 {
+			compatible = "st,stm32-rtc";    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1191 */
+			reg = < 0x58004000 0x400 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1192 */
+			interrupts = < 0x29 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1193 */
+			clocks = < &rcc 0xf4 0x10000 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1194 */
+			prescaler = < 0x8000 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1195 */
+			alarms-count = < 0x2 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1196 */
+			alrm-exti-line = < 0x11 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1197 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1198 */
+
+			/* node '/soc/rtc@58004000/backup_regs' defined in zephyr/dts/arm/st/h7/stm32h745.dtsi:111 */
+			bbram: backup_regs {
+				compatible = "st,stm32-bbram"; /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:112 */
+				st,backup-regs = < 0x20 >;     /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:113 */
+				status = "disabled";           /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:114 */
+			};
+		};
+
+		/* node '/soc/watchdog@58004800' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1201 */
+		iwdg: iwdg1: watchdog@58004800 {
+			compatible = "st,stm32-watchdog"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1202 */
+			reg = < 0x58004800 0x400 >;       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1203 */
+			status = "disabled";              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1204 */
+		};
+
+		/* node '/soc/pin-controller@58020000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1207 */
+		pinctrl: pin-controller@58020000 {
+			compatible = "st,stm32-pinctrl"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1208 */
+			reg = < 0x58020000 0x2400 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1209 */
+			ranges;                          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1210 */
+			#address-cells = < 0x1 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1211 */
+			#size-cells = < 0x1 >;           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1212 */
+
+			/* node '/soc/pin-controller@58020000/gpio@58020000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1214 */
+			gpioa: gpio@58020000 {
+				compatible = "st,stm32-gpio"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1215 */
+				reg = < 0x58020000 0x400 >;   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1216 */
+				gpio-controller;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1217 */
+				#gpio-cells = < 0x2 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1218 */
+				clocks = < &rcc 0xe0 0x1 >;   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1219 */
+				phandle = < 0x13 >;           /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:122 */
+			};
+
+			/* node '/soc/pin-controller@58020000/gpio@58020400' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1222 */
+			gpiob: gpio@58020400 {
+				compatible = "st,stm32-gpio"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1223 */
+				reg = < 0x58020400 0x400 >;   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1224 */
+				gpio-controller;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1225 */
+				#gpio-cells = < 0x2 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1226 */
+				clocks = < &rcc 0xe0 0x2 >;   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1227 */
+				phandle = < 0x9 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:154 */
+			};
+
+			/* node '/soc/pin-controller@58020000/gpio@58020800' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1230 */
+			gpioc: gpio@58020800 {
+				compatible = "st,stm32-gpio"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1231 */
+				reg = < 0x58020800 0x400 >;   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1232 */
+				gpio-controller;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1233 */
+				#gpio-cells = < 0x2 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1234 */
+				clocks = < &rcc 0xe0 0x4 >;   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1235 */
+				phandle = < 0x68 >;           /* in zephyr/boards/arduino/giga_r1/arduino_r3_connector.dtsi:15 */
+			};
+
+			/* node '/soc/pin-controller@58020000/gpio@58020c00' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1238 */
+			gpiod: gpio@58020c00 {
+				compatible = "st,stm32-gpio"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1239 */
+				reg = < 0x58020c00 0x400 >;   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1240 */
+				gpio-controller;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1241 */
+				#gpio-cells = < 0x2 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1242 */
+				clocks = < &rcc 0xe0 0x8 >;   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1243 */
+				phandle = < 0x6a >;           /* in zephyr/boards/arduino/giga_r1/arduino_r3_connector.dtsi:15 */
+			};
+
+			/* node '/soc/pin-controller@58020000/gpio@58021000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1246 */
+			gpioe: gpio@58021000 {
+				compatible = "st,stm32-gpio"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1247 */
+				reg = < 0x58021000 0x400 >;   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1248 */
+				gpio-controller;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1249 */
+				#gpio-cells = < 0x2 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1250 */
+				clocks = < &rcc 0xe0 0x10 >;  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1251 */
+				phandle = < 0x6c >;           /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:27 */
+			};
+
+			/* node '/soc/pin-controller@58020000/gpio@58021400' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1254 */
+			gpiof: gpio@58021400 {
+				compatible = "st,stm32-gpio"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1255 */
+				reg = < 0x58021400 0x400 >;   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1256 */
+				gpio-controller;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1257 */
+				#gpio-cells = < 0x2 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1258 */
+				clocks = < &rcc 0xe0 0x20 >;  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1259 */
+			};
+
+			/* node '/soc/pin-controller@58020000/gpio@58021800' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1262 */
+			gpiog: gpio@58021800 {
+				compatible = "st,stm32-gpio"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1263 */
+				reg = < 0x58021800 0x400 >;   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1264 */
+				gpio-controller;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1265 */
+				#gpio-cells = < 0x2 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1266 */
+				clocks = < &rcc 0xe0 0x40 >;  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1267 */
+				phandle = < 0x14 >;           /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:123 */
+			};
+
+			/* node '/soc/pin-controller@58020000/gpio@58021c00' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1270 */
+			gpioh: gpio@58021c00 {
+				compatible = "st,stm32-gpio"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1271 */
+				reg = < 0x58021c00 0x400 >;   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1272 */
+				gpio-controller;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1273 */
+				#gpio-cells = < 0x2 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1274 */
+				clocks = < &rcc 0xe0 0x80 >;  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1275 */
+				phandle = < 0xc >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:163 */
+			};
+
+			/* node '/soc/pin-controller@58020000/gpio@58022000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1278 */
+			gpioi: gpio@58022000 {
+				compatible = "st,stm32-gpio"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1279 */
+				reg = < 0x58022000 0x400 >;   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1280 */
+				gpio-controller;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1281 */
+				#gpio-cells = < 0x2 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1282 */
+				clocks = < &rcc 0xe0 0x100 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1283 */
+				phandle = < 0x57 >;           /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:76 */
+			};
+
+			/* node '/soc/pin-controller@58020000/gpio@58022400' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1286 */
+			gpioj: gpio@58022400 {
+				compatible = "st,stm32-gpio"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1287 */
+				reg = < 0x58022400 0x400 >;   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1288 */
+				gpio-controller;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1289 */
+				#gpio-cells = < 0x2 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1290 */
+				clocks = < &rcc 0xe0 0x200 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1291 */
+				phandle = < 0x69 >;           /* in zephyr/boards/arduino/giga_r1/arduino_r3_connector.dtsi:15 */
+			};
+
+			/* node '/soc/pin-controller@58020000/gpio@58022800' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1294 */
+			gpiok: gpio@58022800 {
+				compatible = "st,stm32-gpio"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1295 */
+				reg = < 0x58022800 0x400 >;   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1296 */
+				gpio-controller;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1297 */
+				#gpio-cells = < 0x2 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1298 */
+				clocks = < &rcc 0xe0 0x400 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1299 */
+				phandle = < 0x6b >;           /* in zephyr/boards/arduino/giga_r1/arduino_r3_connector.dtsi:15 */
+			};
+
+			/* node '/soc/pin-controller@58020000/dac1_out1_pa4' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1087 */
+			dac1_out1_pa4: dac1_out1_pa4 {
+				pinmux = < 0x90 >; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1088 */
+				phandle = < 0xd >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:228 */
+			};
+
+			/* node '/soc/pin-controller@58020000/dac1_out2_pa5' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1091 */
+			dac1_out2_pa5: dac1_out2_pa5 {
+				pinmux = < 0xb0 >; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1092 */
+				phandle = < 0xe >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:228 */
+			};
+
+			/* node '/soc/pin-controller@58020000/dfsdm1_datin0_pc1' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1422 */
+			dfsdm1_datin0_pc1: dfsdm1_datin0_pc1 {
+				pinmux = < 0x423 >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1423 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1424 */
+				phandle = < 0x20 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:131 */
+			};
+
+			/* node '/soc/pin-controller@58020000/dfsdm1_ckout_pd3' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1497 */
+			dfsdm1_ckout_pd3: dfsdm1_ckout_pd3 {
+				pinmux = < 0x663 >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1498 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1499 */
+				phandle = < 0x1f >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:131 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fdcan2_rx_pb5' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1794 */
+			fdcan2_rx_pb5: fdcan2_rx_pb5 {
+				pinmux = < 0x2a9 >; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1795 */
+				phandle = < 0x16 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:177 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fdcan2_tx_pb13' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1823 */
+			fdcan2_tx_pb13: fdcan2_tx_pb13 {
+				pinmux = < 0x3a9 >; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1824 */
+				phandle = < 0x15 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:177 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_d2_pd0' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1918 */
+			fmc_d2_pd0: fmc_d2_pd0 {
+				pinmux = < 0x60c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1919 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1920 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1921 */
+				phandle = < 0x3d >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_d3_pd1' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1924 */
+			fmc_d3_pd1: fmc_d3_pd1 {
+				pinmux = < 0x62c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1925 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1926 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1927 */
+				phandle = < 0x3e >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_d13_pd8' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1960 */
+			fmc_d13_pd8: fmc_d13_pd8 {
+				pinmux = < 0x70c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1961 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1962 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1963 */
+				phandle = < 0x48 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_d14_pd9' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1966 */
+			fmc_d14_pd9: fmc_d14_pd9 {
+				pinmux = < 0x72c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1967 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1968 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1969 */
+				phandle = < 0x49 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_d15_pd10' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1972 */
+			fmc_d15_pd10: fmc_d15_pd10 {
+				pinmux = < 0x74c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1973 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1974 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:1975 */
+				phandle = < 0x4a >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_d0_pd14' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2008 */
+			fmc_d0_pd14: fmc_d0_pd14 {
+				pinmux = < 0x7cc >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2009 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2010 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2011 */
+				phandle = < 0x3b >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_d1_pd15' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2014 */
+			fmc_d1_pd15: fmc_d1_pd15 {
+				pinmux = < 0x7ec >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2015 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2016 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2017 */
+				phandle = < 0x3c >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_nbl0_pe0' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2020 */
+			fmc_nbl0_pe0: fmc_nbl0_pe0 {
+				pinmux = < 0x80c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2021 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2022 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2023 */
+				phandle = < 0x24 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_nbl1_pe1' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2026 */
+			fmc_nbl1_pe1: fmc_nbl1_pe1 {
+				pinmux = < 0x82c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2027 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2028 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2029 */
+				phandle = < 0x25 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_d4_pe7' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2062 */
+			fmc_d4_pe7: fmc_d4_pe7 {
+				pinmux = < 0x8ec >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2063 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2064 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2065 */
+				phandle = < 0x3f >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_d5_pe8' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2068 */
+			fmc_d5_pe8: fmc_d5_pe8 {
+				pinmux = < 0x90c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2069 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2070 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2071 */
+				phandle = < 0x40 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_d6_pe9' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2074 */
+			fmc_d6_pe9: fmc_d6_pe9 {
+				pinmux = < 0x92c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2075 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2076 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2077 */
+				phandle = < 0x41 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_d7_pe10' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2080 */
+			fmc_d7_pe10: fmc_d7_pe10 {
+				pinmux = < 0x94c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2081 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2082 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2083 */
+				phandle = < 0x42 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_d8_pe11' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2086 */
+			fmc_d8_pe11: fmc_d8_pe11 {
+				pinmux = < 0x96c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2087 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2088 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2089 */
+				phandle = < 0x43 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_d9_pe12' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2092 */
+			fmc_d9_pe12: fmc_d9_pe12 {
+				pinmux = < 0x98c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2093 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2094 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2095 */
+				phandle = < 0x44 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_d10_pe13' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2098 */
+			fmc_d10_pe13: fmc_d10_pe13 {
+				pinmux = < 0x9ac >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2099 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2100 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2101 */
+				phandle = < 0x45 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_d11_pe14' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2104 */
+			fmc_d11_pe14: fmc_d11_pe14 {
+				pinmux = < 0x9cc >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2105 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2106 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2107 */
+				phandle = < 0x46 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_d12_pe15' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2110 */
+			fmc_d12_pe15: fmc_d12_pe15 {
+				pinmux = < 0x9ec >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2111 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2112 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2113 */
+				phandle = < 0x47 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_a0_pf0' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2116 */
+			fmc_a0_pf0: fmc_a0_pf0 {
+				pinmux = < 0xa0c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2117 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2118 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2119 */
+				phandle = < 0x2c >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_a1_pf1' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2122 */
+			fmc_a1_pf1: fmc_a1_pf1 {
+				pinmux = < 0xa2c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2123 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2124 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2125 */
+				phandle = < 0x2d >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_a2_pf2' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2128 */
+			fmc_a2_pf2: fmc_a2_pf2 {
+				pinmux = < 0xa4c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2129 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2130 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2131 */
+				phandle = < 0x2e >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_a3_pf3' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2134 */
+			fmc_a3_pf3: fmc_a3_pf3 {
+				pinmux = < 0xa6c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2135 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2136 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2137 */
+				phandle = < 0x2f >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_a4_pf4' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2140 */
+			fmc_a4_pf4: fmc_a4_pf4 {
+				pinmux = < 0xa8c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2141 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2142 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2143 */
+				phandle = < 0x30 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_a5_pf5' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2146 */
+			fmc_a5_pf5: fmc_a5_pf5 {
+				pinmux = < 0xaac >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2147 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2148 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2149 */
+				phandle = < 0x31 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_sdnras_pf11' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2152 */
+			fmc_sdnras_pf11: fmc_sdnras_pf11 {
+				pinmux = < 0xb6c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2153 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2154 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2155 */
+				phandle = < 0x2a >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_a6_pf12' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2158 */
+			fmc_a6_pf12: fmc_a6_pf12 {
+				pinmux = < 0xb8c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2159 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2160 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2161 */
+				phandle = < 0x32 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_a7_pf13' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2164 */
+			fmc_a7_pf13: fmc_a7_pf13 {
+				pinmux = < 0xbac >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2165 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2166 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2167 */
+				phandle = < 0x33 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_a8_pf14' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2170 */
+			fmc_a8_pf14: fmc_a8_pf14 {
+				pinmux = < 0xbcc >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2171 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2172 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2173 */
+				phandle = < 0x34 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_a9_pf15' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2176 */
+			fmc_a9_pf15: fmc_a9_pf15 {
+				pinmux = < 0xbec >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2177 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2178 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2179 */
+				phandle = < 0x35 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_a10_pg0' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2182 */
+			fmc_a10_pg0: fmc_a10_pg0 {
+				pinmux = < 0xc0c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2183 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2184 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2185 */
+				phandle = < 0x36 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_a11_pg1' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2188 */
+			fmc_a11_pg1: fmc_a11_pg1 {
+				pinmux = < 0xc2c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2189 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2190 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2191 */
+				phandle = < 0x37 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_a12_pg2' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2194 */
+			fmc_a12_pg2: fmc_a12_pg2 {
+				pinmux = < 0xc4c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2195 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2196 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2197 */
+				phandle = < 0x38 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_a14_pg4' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2206 */
+			fmc_a14_pg4: fmc_a14_pg4 {
+				pinmux = < 0xc8c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2207 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2208 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2209 */
+				phandle = < 0x39 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_a15_pg5' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2212 */
+			fmc_a15_pg5: fmc_a15_pg5 {
+				pinmux = < 0xcac >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2213 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2214 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2215 */
+				phandle = < 0x3a >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_sdclk_pg8' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2230 */
+			fmc_sdclk_pg8: fmc_sdclk_pg8 {
+				pinmux = < 0xd0c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2231 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2232 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2233 */
+				phandle = < 0x26 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_sdncas_pg15' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2272 */
+			fmc_sdncas_pg15: fmc_sdncas_pg15 {
+				pinmux = < 0xdec >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2273 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2274 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2275 */
+				phandle = < 0x2b >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_sdcke0_ph2' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2278 */
+			fmc_sdcke0_ph2: fmc_sdcke0_ph2 {
+				pinmux = < 0xe4c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2279 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2280 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2281 */
+				phandle = < 0x28 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_sdne0_ph3' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2284 */
+			fmc_sdne0_ph3: fmc_sdne0_ph3 {
+				pinmux = < 0xe6c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2285 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2286 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2287 */
+				phandle = < 0x29 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/fmc_sdnwe_ph5' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2290 */
+			fmc_sdnwe_ph5: fmc_sdnwe_ph5 {
+				pinmux = < 0xeac >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2291 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2292 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2293 */
+				phandle = < 0x27 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:236 */
+			};
+
+			/* node '/soc/pin-controller@58020000/i2c1_scl_pb8' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2423 */
+			i2c1_scl_pb8: i2c1_scl_pb8 {
+				pinmux = < 0x304 >; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2424 */
+				bias-pull-up;       /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2425 */
+				drive-open-drain;   /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2426 */
+				phandle = < 0x7 >;  /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:152 */
+			};
+
+			/* node '/soc/pin-controller@58020000/i2c2_scl_ph4' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2441 */
+			i2c2_scl_ph4: i2c2_scl_ph4 {
+				pinmux = < 0xe84 >; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2442 */
+				bias-pull-up;       /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2443 */
+				drive-open-drain;   /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2444 */
+				phandle = < 0xa >;  /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:161 */
+			};
+
+			/* node '/soc/pin-controller@58020000/i2c4_scl_pb6' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2459 */
+			i2c4_scl_pb6: i2c4_scl_pb6 {
+				pinmux = < 0x2c6 >; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2460 */
+				bias-pull-up;       /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2461 */
+				drive-open-drain;   /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2462 */
+				phandle = < 0x58 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:143 */
+			};
+
+			/* node '/soc/pin-controller@58020000/i2c1_sda_pb9' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2496 */
+			i2c1_sda_pb9: i2c1_sda_pb9 {
+				pinmux = < 0x324 >; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2497 */
+				bias-pull-up;       /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2498 */
+				drive-open-drain;   /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2499 */
+				phandle = < 0x8 >;  /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:152 */
+			};
+
+			/* node '/soc/pin-controller@58020000/i2c2_sda_pb11' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2502 */
+			i2c2_sda_pb11: i2c2_sda_pb11 {
+				pinmux = < 0x364 >; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2503 */
+				bias-pull-up;       /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2504 */
+				drive-open-drain;   /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2505 */
+				phandle = < 0xb >;  /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:161 */
+			};
+
+			/* node '/soc/pin-controller@58020000/i2c4_sda_ph12' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2556 */
+			i2c4_sda_ph12: i2c4_sda_ph12 {
+				pinmux = < 0xf84 >; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2557 */
+				bias-pull-up;       /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2558 */
+				drive-open-drain;   /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:2559 */
+				phandle = < 0x59 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:143 */
+			};
+
+			/* node '/soc/pin-controller@58020000/quadspi_bk1_io0_pd11' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3454 */
+			quadspi_bk1_io0_pd11: quadspi_bk1_io0_pd11 {
+				pinmux = < 0x769 >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3455 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3456 */
+				phandle = < 0x4d >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:206 */
+			};
+
+			/* node '/soc/pin-controller@58020000/quadspi_bk1_io1_pd12' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3459 */
+			quadspi_bk1_io1_pd12: quadspi_bk1_io1_pd12 {
+				pinmux = < 0x789 >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3460 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3461 */
+				phandle = < 0x4e >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:206 */
+			};
+
+			/* node '/soc/pin-controller@58020000/quadspi_bk1_io2_pe2' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3469 */
+			quadspi_bk1_io2_pe2: quadspi_bk1_io2_pe2 {
+				pinmux = < 0x849 >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3470 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3471 */
+				phandle = < 0x4f >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:206 */
+			};
+
+			/* node '/soc/pin-controller@58020000/quadspi_bk1_io3_pf6' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3494 */
+			quadspi_bk1_io3_pf6: quadspi_bk1_io3_pf6 {
+				pinmux = < 0xac9 >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3495 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3496 */
+				phandle = < 0x50 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:206 */
+			};
+
+			/* node '/soc/pin-controller@58020000/quadspi_clk_pf10' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3514 */
+			quadspi_clk_pf10: quadspi_clk_pf10 {
+				pinmux = < 0xb49 >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3515 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3516 */
+				phandle = < 0x4b >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:206 */
+			};
+
+			/* node '/soc/pin-controller@58020000/quadspi_bk1_ncs_pg6' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3519 */
+			quadspi_bk1_ncs_pg6: quadspi_bk1_ncs_pg6 {
+				pinmux = < 0xcca >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3520 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3521 */
+				phandle = < 0x4c >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:206 */
+			};
+
+			/* node '/soc/pin-controller@58020000/sdmmc1_d0_pc8' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3909 */
+			sdmmc1_d0_pc8: sdmmc1_d0_pc8 {
+				pinmux = < 0x50c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3910 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3911 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3912 */
+				phandle = < 0x51 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:61 */
+			};
+
+			/* node '/soc/pin-controller@58020000/sdmmc1_d1_pc9' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3915 */
+			sdmmc1_d1_pc9: sdmmc1_d1_pc9 {
+				pinmux = < 0x52c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3916 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3917 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3918 */
+				phandle = < 0x52 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:61 */
+			};
+
+			/* node '/soc/pin-controller@58020000/sdmmc1_d2_pc10' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3921 */
+			sdmmc1_d2_pc10: sdmmc1_d2_pc10 {
+				pinmux = < 0x54c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3922 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3923 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3924 */
+				phandle = < 0x53 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:61 */
+			};
+
+			/* node '/soc/pin-controller@58020000/sdmmc1_d3_pc11' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3927 */
+			sdmmc1_d3_pc11: sdmmc1_d3_pc11 {
+				pinmux = < 0x56c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3928 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3929 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3930 */
+				phandle = < 0x54 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:61 */
+			};
+
+			/* node '/soc/pin-controller@58020000/sdmmc1_ck_pc12' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3933 */
+			sdmmc1_ck_pc12: sdmmc1_ck_pc12 {
+				pinmux = < 0x58c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3934 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3935 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3936 */
+				phandle = < 0x55 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:61 */
+			};
+
+			/* node '/soc/pin-controller@58020000/sdmmc1_cmd_pd2' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3939 */
+			sdmmc1_cmd_pd2: sdmmc1_cmd_pd2 {
+				pinmux = < 0x64c >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3940 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3941 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:3942 */
+				phandle = < 0x56 >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:61 */
+			};
+
+			/* node '/soc/pin-controller@58020000/spi5_miso_pj11' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:4108 */
+			spi5_miso_pj11: spi5_miso_pj11 {
+				pinmux = < 0x1365 >;           /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:4109 */
+				bias-pull-down;                /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:4110 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:4111 */
+				phandle = < 0x1d >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:170 */
+			};
+
+			/* node '/soc/pin-controller@58020000/spi5_mosi_pj10' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:4229 */
+			spi5_mosi_pj10: spi5_mosi_pj10 {
+				pinmux = < 0x1345 >;           /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:4230 */
+				bias-pull-down;                /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:4231 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:4232 */
+				phandle = < 0x1e >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:170 */
+			};
+
+			/* node '/soc/pin-controller@58020000/spi5_nss_pk1' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:4338 */
+			spi5_nss_pk1: spi5_nss_pk1 {
+				pinmux = < 0x1425 >;           /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:4339 */
+				bias-pull-up;                  /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:4340 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:4341 */
+				phandle = < 0x1b >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:170 */
+			};
+
+			/* node '/soc/pin-controller@58020000/spi5_sck_ph6' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:4447 */
+			spi5_sck_ph6: spi5_sck_ph6 {
+				pinmux = < 0xec5 >;            /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:4448 */
+				bias-pull-down;                /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:4449 */
+				slew-rate = "very-high-speed"; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:4450 */
+				phandle = < 0x1c >;            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:170 */
+			};
+
+			/* node '/soc/pin-controller@58020000/uart7_cts_pf9' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5065 */
+			uart7_cts_pf9: uart7_cts_pf9 {
+				pinmux = < 0xb27 >; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5066 */
+				bias-pull-up;       /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5067 */
+				phandle = < 0x11 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:109 */
+			};
+
+			/* node '/soc/pin-controller@58020000/uart7_rts_pf8' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5217 */
+			uart7_rts_pf8: uart7_rts_pf8 {
+				pinmux = < 0xb07 >; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5218 */
+				drive-push-pull;    /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5219 */
+				phandle = < 0x12 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:109 */
+			};
+
+			/* node '/soc/pin-controller@58020000/usart1_rx_pb7' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5240 */
+			usart1_rx_pb7: usart1_rx_pb7 {
+				pinmux = < 0x2e7 >; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5241 */
+				phandle = < 0x18 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:88 */
+			};
+
+			/* node '/soc/pin-controller@58020000/uart4_rx_pi9' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5296 */
+			uart4_rx_pi9: uart4_rx_pi9 {
+				pinmux = < 0x1128 >; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5297 */
+				phandle = < 0x6 >;   /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:102 */
+			};
+
+			/* node '/soc/pin-controller@58020000/usart6_rx_pc7' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5312 */
+			usart6_rx_pc7: usart6_rx_pc7 {
+				pinmux = < 0x4e7 >; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5313 */
+				phandle = < 0x1a >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:95 */
+			};
+
+			/* node '/soc/pin-controller@58020000/uart7_rx_pa8' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5320 */
+			uart7_rx_pa8: uart7_rx_pa8 {
+				pinmux = < 0x10b >; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5321 */
+				phandle = < 0x10 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:109 */
+			};
+
+			/* node '/soc/pin-controller@58020000/usart1_tx_pa9' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5350 */
+			usart1_tx_pa9: usart1_tx_pa9 {
+				pinmux = < 0x127 >; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5351 */
+				bias-pull-up;       /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5352 */
+				phandle = < 0x17 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:88 */
+			};
+
+			/* node '/soc/pin-controller@58020000/uart4_tx_ph13' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5425 */
+			uart4_tx_ph13: uart4_tx_ph13 {
+				pinmux = < 0xfa8 >; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5426 */
+				bias-pull-up;       /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5427 */
+				phandle = < 0x5 >;  /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:102 */
+			};
+
+			/* node '/soc/pin-controller@58020000/usart6_tx_pg14' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5450 */
+			usart6_tx_pg14: usart6_tx_pg14 {
+				pinmux = < 0xdc7 >; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5451 */
+				bias-pull-up;       /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5452 */
+				phandle = < 0x19 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:95 */
+			};
+
+			/* node '/soc/pin-controller@58020000/uart7_tx_pf7' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5470 */
+			uart7_tx_pf7: uart7_tx_pf7 {
+				pinmux = < 0xae7 >; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5471 */
+				bias-pull-up;       /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5472 */
+				phandle = < 0xf >;  /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:109 */
+			};
+
+			/* node '/soc/pin-controller@58020000/usb_otg_fs_dm_pa11' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5498 */
+			usb_otg_fs_dm_pa11: usb_otg_fs_dm_pa11 {
+				pinmux = < 0x16a >; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5499 */
+				phandle = < 0x5c >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:279 */
+			};
+
+			/* node '/soc/pin-controller@58020000/usb_otg_fs_dp_pa12' defined in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5502 */
+			usb_otg_fs_dp_pa12: usb_otg_fs_dp_pa12 {
+				pinmux = < 0x18a >; /* in modules/hal/stm32/dts/st/h7/stm32h747xihx-pinctrl.dtsi:5503 */
+				phandle = < 0x5d >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:279 */
+			};
+		};
+
+		/* node '/soc/rcc@58024400' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1303 */
+		rcc: rcc@58024400 {
+			compatible = "st,stm32h7-rcc";                      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1304 */
+			reg = < 0x58024400 0x400 >;                         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1305 */
+			#clock-cells = < 0x2 >;                             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1306 */
+			st,vcoh-frequency-range = < 0xb71b000 0x39387000 >; /* in zephyr/dts/arm/st/h7/stm32h7_dualcore.dtsi:24 */
+			d1cpre = < 0x1 >;                                   /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:42 */
+			hpre = < 0x2 >;                                     /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:43 */
+			d1ppre = < 0x2 >;                                   /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:44 */
+			d2ppre1 = < 0x2 >;                                  /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:45 */
+			d2ppre2 = < 0x2 >;                                  /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:46 */
+			d3ppre = < 0x2 >;                                   /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:47 */
+			clocks = < &pll >;                                  /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:83 */
+			clock-frequency = < 0x1c9c3800 >;                   /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:84 */
+			phandle = < 0x2 >;                                  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:178 */
+
+			/* node '/soc/rcc@58024400/reset-controller' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1308 */
+			rctl: reset-controller {
+				compatible = "st,stm32-rcc-rctl"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1309 */
+				#reset-cells = < 0x1 >;           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1310 */
+				phandle = < 0x3 >;                /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:188 */
+			};
+		};
+
+		/* node '/soc/power@58024800' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1314 */
+		pwr: power@58024800 {
+			compatible = "st,stm32h7-pwr"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1319 */
+			reg = < 0x58024800 0x400 >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1320 */
+			power-supply = "ldo";          /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:51 */
+		};
+
+		/* node '/soc/crc@58024c00' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1323 */
+		crc: crc@58024c00 {
+			compatible = "st,stm32-crc";    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1324 */
+			reg = < 0x58024c00 0x400 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1325 */
+			clocks = < &rcc 0xe0 0x80000 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1326 */
+			resets = < &rctl 0x1113 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1327 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1328 */
+		};
+
+		/* node '/soc/bdma@58025400' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1331 */
+		bdma1: bdma@58025400 {
+			compatible = "st,stm32-bdma";    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1332 */
+			reg = < 0x58025400 0x400 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1333 */
+			#dma-cells = < 0x3 >;            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1334 */
+			interrupts = < 0x81 0x0 >,
+			             < 0x82 0x0 >,
+			             < 0x83 0x0 >,
+			             < 0x84 0x0 >,
+			             < 0x85 0x0 >,
+			             < 0x86 0x0 >,
+			             < 0x87 0x0 >,
+			             < 0x88 0x0 >;       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1335 */
+			clocks = < &rcc 0xe0 0x200000 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1337 */
+			dma-offset = < 0x0 >;            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1338 */
+			dma-requests = < 0x8 >;          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1339 */
+			st,mem2mem;                      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1340 */
+			status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1341 */
+		};
+
+		/* node '/soc/dmamux@58025800' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1344 */
+		dmamux2: dmamux@58025800 {
+			compatible = "st,stm32-dmamux";  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1345 */
+			reg = < 0x58025800 0x400 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1346 */
+			#dma-cells = < 0x3 >;            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1347 */
+			interrupts = < 0x80 0x0 >;       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1348 */
+			clocks = < &rcc 0xe0 0x200000 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1350 */
+			dma-channels = < 0x8 >;          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1351 */
+			dma-generators = < 0x8 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1352 */
+			status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1353 */
+			dma-requests = < 0x6b >;         /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:119 */
+		};
+
+		/* node '/soc/adc@58026000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1360 */
+		adc3_common: adc@58026000 {
+			compatible = "st,stm32-adc";                                 /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1361 */
+			reg = < 0x58026000 0x400 >;                                  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1362 */
+			ranges;                                                      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1363 */
+			#address-cells = < 0x1 >;                                    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1364 */
+			#size-cells = < 0x1 >;                                       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1365 */
+			clocks = < &rcc 0xe0 0x1000000 >;                            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1366 */
+			clock-names = "adcx";                                        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1367 */
+			sampling-times = < 0x2 0x3 0x9 0x11 0x21 0x41 0x184 0x32b >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1368 */
+			st,adc-resolutions = < 0x10 0xe 0xc 0xa 0x8 >;               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1369 */
+			st,adc-sequencer = "programmable";                           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1370 */
+			st,adc-oversampler = "extended";                             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1371 */
+			st,adc-internal-regulator = "startup-hw-status";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1372 */
+			st,adc-has-deep-powerdown;                                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1373 */
+			st,adc-has-channel-preselection;                             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1374 */
+			st,adc-has-differential-support;                             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1375 */
+			st,adc-has-injected-support;                                 /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1376 */
+			status = "disabled";                                         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1377 */
+
+			/* node '/soc/adc@58026000/adc@58026000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1379 */
+			adc3: adc@58026000 {
+				reg = < 0x58026000 0x100 >;  /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1380 */
+				interrupts = < 0x7f 0x0 >;   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1381 */
+				#io-channel-cells = < 0x1 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1382 */
+				status = "disabled";         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1383 */
+				phandle = < 0x62 >;          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1397 */
+			};
+		};
+
+		/* node '/soc/mailbox@58026400' defined in zephyr/dts/arm/st/h7/stm32h7_dualcore.dtsi:27 */
+		mailbox: mailbox@58026400 {
+			compatible = "st,stm32-hsem-mailbox",
+			             "st,mbox-stm32-hsem";    /* in zephyr/dts/arm/st/h7/stm32h7_dualcore.dtsi:28 */
+			reg = < 0x58026400 0x400 >;           /* in zephyr/dts/arm/st/h7/stm32h7_dualcore.dtsi:29 */
+			clocks = < &rcc 0xe0 0x2000000 >;     /* in zephyr/dts/arm/st/h7/stm32h7_dualcore.dtsi:30 */
+			#mbox-cells = < 0x1 >;                /* in zephyr/dts/arm/st/h7/stm32h7_dualcore.dtsi:31 */
+			interrupts = < 0x7d 0x0 >;            /* in zephyr/dts/arm/st/h7/stm32h747Xi_m7.dtsi:25 */
+			status = "okay";                      /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:55 */
+		};
+
+		/* node '/soc/sai2@40015c00' defined in zephyr/dts/arm/st/h7/stm32h745.dtsi:14 */
+		sai2: sai2@40015c00 {
+			compatible = "st,stm32-sai";     /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:15 */
+			reg = < 0x40015c00 0x400 >;      /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:16 */
+			ranges;                          /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:17 */
+			#address-cells = < 0x1 >;        /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:18 */
+			#size-cells = < 0x1 >;           /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:19 */
+			clocks = < &rcc 0xf0 0x800000 >,
+			         < &rcc 0x9 0x460050 >;  /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:20 */
+			clock-names = "sai_ck",
+			              "sai_ker_ck";      /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:22 */
+			status = "disabled";             /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:23 */
+
+			/* node '/soc/sai2@40015c00/sai2a@40015c04' defined in zephyr/dts/arm/st/h7/stm32h745.dtsi:25 */
+			sai2_a: sai2a@40015c04 {
+				reg = < 0x40015c04 0x20 >;            /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:26 */
+				dmas = < &dmamux1 0x2 0x59 0x22800 >; /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:27 */
+				#address-cells = < 0x1 >;             /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:28 */
+				#size-cells = < 0x0 >;                /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:29 */
+				status = "disabled";                  /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:30 */
+			};
+
+			/* node '/soc/sai2@40015c00/sai2b@40015c24' defined in zephyr/dts/arm/st/h7/stm32h745.dtsi:33 */
+			sai2_b: sai2b@40015c24 {
+				reg = < 0x40015c24 0x20 >;            /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:34 */
+				dmas = < &dmamux1 0x3 0x5a 0x22800 >; /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:35 */
+				#address-cells = < 0x1 >;             /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:36 */
+				#size-cells = < 0x0 >;                /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:37 */
+				status = "disabled";                  /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:38 */
+			};
+		};
+
+		/* node '/soc/usb@40080000' defined in zephyr/dts/arm/st/h7/stm32h745.dtsi:50 */
+		usbotg_fs: zephyr_udc0: usb@40080000 {
+			compatible = "st,stm32-otgfs";                           /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:51 */
+			reg = < 0x40080000 0x40000 >;                            /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:52 */
+			interrupts = < 0x62 0x0 >,
+			             < 0x63 0x0 >,
+			             < 0x64 0x0 >,
+			             < 0x65 0x0 >;                               /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:53 */
+			interrupt-names = "ep1_out",
+			                  "ep1_in",
+			                  "wkup",
+			                  "otgfs";                               /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:54 */
+			num-bidir-endpoints = < 0x9 >;                           /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:55 */
+			ram-size = < 0x1000 >;                                   /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:56 */
+			maximum-speed = "full-speed";                            /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:57 */
+			clocks = < &rcc 0xd8 0x8000000 >,
+			         < &rcc 0x5 0x3340054 >;                         /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:58 */
+			phys = < &otgfs_phy >;                                   /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:60 */
+			pinctrl-0 = < &usb_otg_fs_dm_pa11 &usb_otg_fs_dp_pa12 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:279 */
+			pinctrl-names = "default";                               /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:280 */
+			status = "okay";                                         /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:281 */
+
+			/* node '/soc/usb@40080000/usb-phy' defined in zephyr/dts/arm/st/h7/stm32h745.dtsi:63 */
+			otgfs_phy: usb-phy {
+				compatible = "usb-nop-xceiv"; /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:64 */
+				#phy-cells = < 0x0 >;         /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:65 */
+				phandle = < 0x5b >;           /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:60 */
+			};
+
+			/* node '/soc/usb@40080000/board_cdc_acm_uart' defined in zephyr/boards/common/usb/cdc_acm_serial.dtsi:18 */
+			board_cdc_acm_uart: board_cdc_acm_uart {
+				compatible = "zephyr,cdc-acm-uart"; /* in zephyr/boards/common/usb/cdc_acm_serial.dtsi:19 */
+			};
+		};
+
+		/* node '/soc/display-controller@50001000' defined in zephyr/dts/arm/st/h7/stm32h745.dtsi:69 */
+		ltdc: zephyr_lcd_controller: display-controller@50001000 {
+			compatible = "st,stm32-ltdc"; /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:70 */
+			reg = < 0x50001000 0x200 >;   /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:71 */
+			interrupts = < 0x58 0x0 >,
+			             < 0x59 0x0 >;    /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:72 */
+			interrupt-names = "ltdc",
+			                  "ltdc_er";  /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:73 */
+			clocks = < &rcc 0xe4 0x8 >;   /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:74 */
+			resets = < &rctl 0x1183 >;    /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:75 */
+			status = "disabled";          /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:76 */
+		};
+
+		/* node '/soc/codec@52003000' defined in zephyr/dts/arm/st/h7/stm32h745.dtsi:101 */
+		jpeg: codec@52003000 {
+			compatible = "st,stm32-jpeg"; /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:102 */
+			reg = < 0x52003000 0x1000 >;  /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:103 */
+			interrupts = < 0x79 0x0 >;    /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:104 */
+			clocks = < &rcc 0xd4 0x20 >;  /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:105 */
+			resets = < &rctl 0xf85 >;     /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:106 */
+			status = "disabled";          /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:107 */
+		};
+
+		/* node '/soc/dsihost@50000000' defined in zephyr/dts/arm/st/h7/stm32h747.dtsi:14 */
+		mipi_dsi: zephyr_mipi_dsi: dsihost@50000000 {
+			compatible = "st,stm32-mipi-dsi"; /* in zephyr/dts/arm/st/h7/stm32h747.dtsi:15 */
+			reg = < 0x50000000 0x1000 >;      /* in zephyr/dts/arm/st/h7/stm32h747.dtsi:16 */
+			#address-cells = < 0x1 >;         /* in zephyr/dts/arm/st/h7/stm32h747.dtsi:17 */
+			#size-cells = < 0x0 >;            /* in zephyr/dts/arm/st/h7/stm32h747.dtsi:18 */
+			clock-names = "dsiclk",
+			              "refclk",
+			              "pixelclk";         /* in zephyr/dts/arm/st/h7/stm32h747.dtsi:19 */
+			clocks = < &rcc 0xe4 0x10 >,
+			         < &rcc 0x4 0xff >,
+			         < &rcc 0x10 0xff >;      /* in zephyr/dts/arm/st/h7/stm32h747.dtsi:20 */
+			resets = < &rctl 0x1184 >;        /* in zephyr/dts/arm/st/h7/stm32h747.dtsi:23 */
+			status = "disabled";              /* in zephyr/dts/arm/st/h7/stm32h747.dtsi:24 */
+		};
+	};
+
+	/* node '/cpus' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:35 */
+	cpus {
+		#address-cells = < 0x1 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:36 */
+		#size-cells = < 0x0 >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:37 */
+
+		/* node '/cpus/cpu@0' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:39 */
+		cpu0: cpu@0 {
+			compatible = "arm,cortex-m7"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:40 */
+			reg = < 0x0 >;                /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:41 */
+			device_type = "cpu";          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:42 */
+			#address-cells = < 0x1 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:43 */
+			#size-cells = < 0x1 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:44 */
+			cpu-power-states = < &stop >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:46 */
+
+			/* node '/cpus/cpu@0/mpu@e000ed90' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:48 */
+			mpu: mpu@e000ed90 {
+				compatible = "arm,armv7m-mpu"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:49 */
+				reg = < 0xe000ed90 0x40 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:50 */
+			};
+		};
+
+		/* node '/cpus/power-states' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:54 */
+		power-states {
+
+			/* node '/cpus/power-states/stop' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:55 */
+			stop: stop {
+				compatible = "zephyr,power-state";    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:56 */
+				power-state-name = "suspend-to-idle"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:57 */
+				substate-id = < 0x1 >;                /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:58 */
+				exit-latency-us = < 0x10e >;          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:67 */
+				min-residency-us = < 0x1f4 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:73 */
+				phandle = < 0x5e >;                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:46 */
+			};
+		};
+	};
+
+	/* node '/memory@0' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:78 */
+	itcm: memory@0 {
+		compatible = "zephyr,memory-region",
+		             "arm,itcm";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:79 */
+		reg = < 0x0 0x10000 >;               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:80 */
+		zephyr,memory-region = "ITCM";       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:81 */
+	};
+
+	/* node '/clocks' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:84 */
+	clocks {
+		#address-cells = < 0x1 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:85 */
+		#size-cells = < 0x0 >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:86 */
+
+		/* node '/clocks/clk-hse' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:88 */
+		clk_hse: clk-hse {
+			compatible = "st,stm32-hse-clock"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:89 */
+			#clock-cells = < 0x0 >;            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:90 */
+			clock-frequency = < 0xf42400 >;    /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:49 */
+			status = "okay";                   /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:50 */
+			phandle = < 0x5f >;                /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:67 */
+		};
+
+		/* node '/clocks/clk-hsi' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:95 */
+		clk_hsi: clk-hsi {
+			compatible = "st,stm32h7-hsi-clock"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:96 */
+			#clock-cells = < 0x0 >;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:97 */
+			hsi-div = < 0x1 >;                   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:98 */
+			clock-frequency = < 0x3d09000 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:99 */
+			status = "disabled";                 /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:100 */
+		};
+
+		/* node '/clocks/clk-hsi48' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:103 */
+		clk_hsi48: clk-hsi48 {
+			compatible = "fixed-clock";      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:104 */
+			#clock-cells = < 0x0 >;          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:105 */
+			clock-frequency = < 0x2dc6c00 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:106 */
+			status = "okay";                 /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:58 */
+		};
+
+		/* node '/clocks/clk-csi' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:110 */
+		clk_csi: clk-csi {
+			compatible = "fixed-clock";     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:111 */
+			#clock-cells = < 0x0 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:112 */
+			clock-frequency = < 0x3d0900 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:113 */
+			status = "disabled";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:114 */
+		};
+
+		/* node '/clocks/clk-lse' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:117 */
+		clk_lse: clk-lse {
+			compatible = "st,stm32-lse-clock"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:118 */
+			#clock-cells = < 0x0 >;            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:119 */
+			clock-frequency = < 0x8000 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:120 */
+			driving-capability = < 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:121 */
+			status = "okay";                   /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:54 */
+		};
+
+		/* node '/clocks/clk-lsi' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:125 */
+		clk_lsi: clk-lsi {
+			compatible = "fixed-clock";   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:126 */
+			#clock-cells = < 0x0 >;       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:127 */
+			clock-frequency = < 0x7d00 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:128 */
+			status = "disabled";          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:129 */
+		};
+
+		/* node '/clocks/pll@0' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:132 */
+		pll: pll@0 {
+			compatible = "st,stm32h7-pll-clock"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:133 */
+			reg = < 0x0 >;                       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:134 */
+			#clock-cells = < 0x0 >;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:135 */
+			div-m = < 0x2 >;                     /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:62 */
+			mul-n = < 0x78 >;                    /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:63 */
+			div-p = < 0x2 >;                     /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:64 */
+			div-q = < 0x4 >;                     /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:65 */
+			div-r = < 0x2 >;                     /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:66 */
+			clocks = < &clk_hse >;               /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:67 */
+			status = "okay";                     /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:68 */
+			phandle = < 0x5a >;                  /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:83 */
+		};
+
+		/* node '/clocks/perck' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:139 */
+		perck: perck {
+			compatible = "st,stm32-clock-mux"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:140 */
+			#clock-cells = < 0x0 >;            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:141 */
+			status = "disabled";               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:142 */
+		};
+
+		/* node '/clocks/pll@1' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:145 */
+		pll2: pll@1 {
+			compatible = "st,stm32h7-pll-clock"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:146 */
+			reg = < 0x1 >;                       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:147 */
+			#clock-cells = < 0x0 >;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:148 */
+			clocks = < &clk_hse >;               /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:72 */
+			div-m = < 0x4 >;                     /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:74 */
+			mul-n = < 0x64 >;                    /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:75 */
+			div-p = < 0x64 >;                    /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:76 */
+			div-q = < 0x4 >;                     /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:77 */
+			div-r = < 0x2 >;                     /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:78 */
+			status = "okay";                     /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:79 */
+		};
+
+		/* node '/clocks/pll@2' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:152 */
+		pll3: pll@2 {
+			compatible = "st,stm32h7-pll-clock"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:153 */
+			reg = < 0x2 >;                       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:154 */
+			#clock-cells = < 0x0 >;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:155 */
+			status = "disabled";                 /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:156 */
+		};
+	};
+
+	/* node '/mcos' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:160 */
+	mcos {
+
+		/* node '/mcos/mco1' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:161 */
+		mco1: mco1 {
+			compatible = "st,stm32-clock-mco"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:162 */
+			clock-names = "clksel";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:163 */
+			status = "disabled";               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:164 */
+		};
+
+		/* node '/mcos/mco2' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:167 */
+		mco2: mco2 {
+			compatible = "st,stm32-clock-mco"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:168 */
+			clock-names = "clksel";            /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:169 */
+			status = "disabled";               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:170 */
+		};
+	};
+
+	/* node '/dietemp' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1388 */
+	die_temp: dietemp {
+		compatible = "st,stm32-temp-cal"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1389 */
+		nvmem-cells = < &ts_cal1_otp >,
+		              < &ts_cal2_otp >;   /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1390 */
+		nvmem-cell-names = "TS_CAL1",
+		                   "TS_CAL2";     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1391 */
+		ts-cal1-temp = < 0x1e >;          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1392 */
+		ts-cal2-temp = < 0x82 >;          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1394 */
+		ts-cal-vrefanalog = < 0xce4 >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1395 */
+		ts-cal-resolution = < 0x10 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1396 */
+		io-channels = < &adc3 0x12 >;     /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1397 */
+		status = "disabled";              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1398 */
+	};
+
+	/* node '/vbat' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1401 */
+	vbat: vbat {
+		compatible = "st,stm32-vbat"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1402 */
+		ratio = < 0x4 >;              /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1403 */
+		status = "disabled";          /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1404 */
+		io-channels = < &adc3 0x11 >; /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:128 */
+	};
+
+	/* node '/vref' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1407 */
+	vref: vref {
+		compatible = "st,stm32-vref";      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1408 */
+		nvmem-cells = < &vrefint_otp >;    /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1409 */
+		vrefint-cal-mv = < 0xce4 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1410 */
+		vrefint-cal-resolution = < 0x10 >; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1411 */
+		status = "disabled";               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1412 */
+		io-channels = < &adc3 0x13 >;      /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:124 */
+	};
+
+	/* node '/smbus1' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1415 */
+	smbus1: smbus1 {
+		compatible = "st,stm32-smbus"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1416 */
+		#address-cells = < 0x1 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1417 */
+		#size-cells = < 0x0 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1418 */
+		i2c = < &i2c1 >;               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1419 */
+		status = "disabled";           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1420 */
+	};
+
+	/* node '/smbus2' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1423 */
+	smbus2: smbus2 {
+		compatible = "st,stm32-smbus"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1424 */
+		#address-cells = < 0x1 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1425 */
+		#size-cells = < 0x0 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1426 */
+		i2c = < &i2c2 >;               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1427 */
+		status = "disabled";           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1428 */
+	};
+
+	/* node '/smbus3' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1431 */
+	smbus3: smbus3 {
+		compatible = "st,stm32-smbus"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1432 */
+		#address-cells = < 0x1 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1433 */
+		#size-cells = < 0x0 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1434 */
+		i2c = < &i2c3 >;               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1435 */
+		status = "disabled";           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1436 */
+	};
+
+	/* node '/smbus4' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1439 */
+	smbus4: smbus4 {
+		compatible = "st,stm32-smbus"; /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1440 */
+		#address-cells = < 0x1 >;      /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1441 */
+		#size-cells = < 0x0 >;         /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1442 */
+		i2c = < &i2c4 >;               /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1443 */
+		status = "disabled";           /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1444 */
+	};
+
+	/* node '/memory@20000000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1447 */
+	dtcm: memory@20000000 {
+		compatible = "zephyr,memory-region",
+		             "arm,dtcm";             /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1448 */
+		reg = < 0x20000000 0x20000 >;        /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1449 */
+		zephyr,memory-region = "DTCM";       /* in zephyr/dts/arm/st/h7/stm32h7.dtsi:1450 */
+	};
+
+	/* node '/memory@90000000' defined in zephyr/dts/arm/st/h7/stm32h7.dtsi:1453 */
+	ext_memory: memory@90000000 {
+		compatible = "zephyr,memory-region"; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:32 */
+		reg = < 0x90000000 0x1000000 >;      /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:33 */
+		zephyr,memory-region = "EXTMEM";     /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:34 */
+		zephyr,memory-attr = < 0x1000000 >;  /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:36 */
+	};
+
+	/* node '/memory@24000000' defined in zephyr/dts/arm/st/h7/stm32h745.dtsi:132 */
+	sram0: memory@24000000 {
+		compatible = "zephyr,memory-region",
+		             "mmio-sram";            /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:133 */
+		reg = < 0x24000000 0x80000 >;        /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:134 */
+		zephyr,memory-region = "SRAM0";      /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:135 */
+	};
+
+	/* node '/memory@30000000' defined in zephyr/dts/arm/st/h7/stm32h745.dtsi:139 */
+	sram1: memory@30000000 {
+		compatible = "zephyr,memory-region",
+		             "mmio-sram";            /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:140 */
+		reg = < 0x30000000 0x20000 >;        /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:141 */
+		zephyr,memory-region = "SRAM1";      /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:142 */
+	};
+
+	/* node '/memory@30020000' defined in zephyr/dts/arm/st/h7/stm32h745.dtsi:146 */
+	sram2: memory@30020000 {
+		compatible = "zephyr,memory-region",
+		             "mmio-sram";            /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:147 */
+		reg = < 0x30020000 0x20000 >;        /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:148 */
+		#memory-region-cells = < 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:149 */
+		zephyr,memory-region = "SRAM2";      /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:150 */
+	};
+
+	/* node '/memory@30040000' defined in zephyr/dts/arm/st/h7/stm32h745.dtsi:154 */
+	sram3: memory@30040000 {
+		compatible = "zephyr,memory-region",
+		             "mmio-sram";            /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:155 */
+		reg = < 0x30040000 0x8000 >;         /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:156 */
+		#memory-region-cells = < 0x0 >;      /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:157 */
+		zephyr,memory-region = "SRAM3";      /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:158 */
+		phandle = < 0x21 >;                  /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:47 */
+	};
+
+	/* node '/memory@38000000' defined in zephyr/dts/arm/st/h7/stm32h745.dtsi:162 */
+	sram4: memory@38000000 {
+		compatible = "zephyr,memory-region",
+		             "mmio-sram";            /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:163 */
+		reg = < 0x38000000 0x10000 >;        /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:164 */
+		zephyr,memory-region = "SRAM4";      /* in zephyr/dts/arm/st/h7/stm32h745.dtsi:165 */
+	};
+
+	/* node '/connector' defined in zephyr/boards/arduino/giga_r1/arduino_r3_connector.dtsi:10 */
+	arduino_header: connector {
+		compatible = "arduino-header-r3";          /* in zephyr/boards/arduino/giga_r1/arduino_r3_connector.dtsi:11 */
+		#gpio-cells = < 0x2 >;                     /* in zephyr/boards/arduino/giga_r1/arduino_r3_connector.dtsi:12 */
+		gpio-map-mask = < 0xffffffff 0xffffffc0 >; /* in zephyr/boards/arduino/giga_r1/arduino_r3_connector.dtsi:13 */
+		gpio-map-pass-thru = < 0x0 0x3f >;         /* in zephyr/boards/arduino/giga_r1/arduino_r3_connector.dtsi:14 */
+		gpio-map = < 0x0 0x0 &gpioc 0x4 0x0 >,
+		           < 0x1 0x0 &gpioc 0x5 0x0 >,
+		           < 0x2 0x0 &gpiob 0x0 0x0 >,
+		           < 0x3 0x0 &gpiob 0x1 0x0 >,
+		           < 0x4 0x0 &gpioc 0x3 0x0 >,
+		           < 0x5 0x0 &gpioc 0x2 0x0 >,
+		           < 0x6 0x0 &gpiob 0x7 0x0 >,
+		           < 0x7 0x0 &gpioa 0x9 0x0 >,
+		           < 0x8 0x0 &gpioa 0x3 0x0 >,
+		           < 0x9 0x0 &gpioa 0x2 0x0 >,
+		           < 0xa 0x0 &gpioj 0x8 0x0 >,
+		           < 0xb 0x0 &gpioa 0x7 0x0 >,
+		           < 0xc 0x0 &gpiod 0xd 0x0 >,
+		           < 0xd 0x0 &gpiob 0x4 0x0 >,
+		           < 0xe 0x0 &gpiob 0x8 0x0 >,
+		           < 0xf 0x0 &gpiob 0x9 0x0 >,
+		           < 0x10 0x0 &gpiok 0x1 0x0 >,
+		           < 0x11 0x0 &gpioj 0xa 0x0 >,
+		           < 0x12 0x0 &gpioj 0xb 0x0 >,
+		           < 0x13 0x0 &gpioh 0x6 0x0 >,
+		           < 0x14 0x0 &gpioh 0xc 0x0 >,
+		           < 0x15 0x0 &gpiob 0x6 0x0 >;    /* in zephyr/boards/arduino/giga_r1/arduino_r3_connector.dtsi:15 */
+	};
+
+	/* node '/leds' defined in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:15 */
+	leds {
+		compatible = "gpio-leds"; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:16 */
+
+		/* node '/leds/led_0' defined in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:18 */
+		red_led: led_0 {
+			gpios = < &gpioi 0xc 0x1 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:19 */
+		};
+
+		/* node '/leds/led_1' defined in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:22 */
+		green_led: led_1 {
+			gpios = < &gpioj 0xd 0x1 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:23 */
+		};
+
+		/* node '/leds/led_2' defined in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:26 */
+		blue_led: led_2 {
+			gpios = < &gpioe 0x3 0x1 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:27 */
+		};
+	};
+
+	/* node '/gpio_keys' defined in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:31 */
+	gpio_keys {
+		compatible = "gpio-keys"; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:32 */
+
+		/* node '/gpio_keys/button_0' defined in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:34 */
+		user_button: button_0 {
+			gpios = < &gpioc 0xd 0x0 >; /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:35 */
+			zephyr,code = < 0xb >;      /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1.dtsi:36 */
+		};
+	};
+
+	/* node '/sdram@c0000000' defined in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:39 */
+	sdram1: sdram@c0000000 {
+		compatible = "zephyr,memory-region",
+		             "mmio-sram";            /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:40 */
+		reg = < 0xc0000000 0x800000 >;       /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:41 */
+		device_type = "memory";              /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:42 */
+		zephyr,memory-region = "SDRAM1";     /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:43 */
+		zephyr,memory-attr = < 0x100000 >;   /* in zephyr/boards/arduino/giga_r1/arduino_giga_r1_stm32h747xx_m7.dts:44 */
+	};
+};
